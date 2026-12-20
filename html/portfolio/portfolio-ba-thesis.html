@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>BA-Thesis: Deep-Learning-basierte Erkennung von Sturzgefährdung | Niels Hempelmann</title>
+  <meta name="description" content="BA-Thesis von Niels Hempelmann: Deep Learning zur Erkennung von Sturzgefährdung – Decoder-Only-Transformer mit Patching gegen LSTM-Autoencoder auf dem LTMM-Datensatz (PhysioNet): Forecast und unüberwachte Anomalieerkennung mit echten Ergebnissen und öffentlichem Code.">
+  <meta name="author" content="Niels Hempelmann">
+  <meta name="theme-color" content="#fbf8f2">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:url" content="https://hemniels.github.io/html/portfolio/portfolio-ba-thesis.html">
+  <meta property="og:title" content="BA-Thesis: Deep-Learning-basierte Erkennung von Sturzgefährdung">
+  <meta property="og:description" content="LSTM-Autoencoder gegen Decoder-Only-Transformer mit Patching: Forecast und Anomalieerkennung auf Bewegungsdaten des LTMM-Datensatzes – Methodik, Ergebnisse und öffentlicher Code.">
+  <meta property="og:image" content="https://hemniels.github.io/assets/img/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="canonical" href="https://hemniels.github.io/html/portfolio/portfolio-ba-thesis.html">
+
+  <link href="../../assets/img/favicon.png" rel="icon">
+  <link href="../../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link rel="preload" href="../../assets/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/Inter-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/JetBrainsMono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="../../assets/css/main.css" rel="stylesheet">
+</head>
+
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="header">
+    <div class="container header-inner">
+      <a href="../../index.html#hero" class="logo" aria-label="hemniels – zur Startseite">hemniels<span class="dot">.</span></a>
+
+      <nav id="navmenu" class="navmenu" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="../../index.html#hero">Start</a></li>
+          <li><a href="../../index.html#ueber-mich">Über mich</a></li>
+          <li class="dropdown">
+            <a href="../../index.html#projekte"><span>Projekte</span> <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
+            <ul>
+              <li><a href="portfolio-dl.html">Deep Learning Library</a></li>
+              <li><a href="portfolio-llm.html">LLM Evaluation</a></li>
+              <li><a href="portfolio-evaluation.html">Evaluation Suite</a></li>
+              <li><a href="portfolio-ba-thesis.html" class="active">BA-Thesis – Sturzgefährdung</a></li>
+              <li><a href="portfolio-netzwerk.html">Netzwerktechnik – Atruvia</a></li>
+              <li><a href="portfolio-fullstack.html">Fullstack-Entwicklung</a></li>
+            </ul>
+          </li>
+          <li><a href="../../index.html#faq">FAQ</a></li>
+          <li><a href="../../index.html#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="navmenu" aria-label="Menü öffnen oder schließen">
+        <span></span><span></span><span></span>
+      </button>
+
+      <a class="btn btn-primary btn-header" href="../../index.html#kontakt">Kontakt aufnehmen</a>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <!-- ======= Seitenkopf ======= -->
+    <div class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Brotkrumen-Navigation">
+          <a href="../../index.html#hero">Start</a> / <a href="../../index.html#projekte">Projekte</a> / BA-Thesis: Sturzgefährdung
+        </nav>
+        <h1>BA-Thesis: Deep-Learning-basierte Erkennung von Sturzgefährdung</h1>
+        <p class="lead">
+          Sturzgefährdung erkennen, bevor der Sturz passiert: In meiner Bachelorarbeit habe ich
+          zwei Deep-Learning-Architekturen auf kontinuierlichen Bewegungsdaten älterer Personen
+          verglichen – einen Decoder-Only-Transformer mit Patching und einen LSTM-Autoencoder.
+          Beide lösen zwei Aufgaben: die autoregressive Vorhersage der Zeitreihe und die
+          unüberwachte Anomalieerkennung über Rekonstruktionsfehler. Diese Seite zeigt Methodik
+          und echte Ergebnisse; der komplette Code ist öffentlich auf GitHub.
+        </p>
+      </div>
+    </div>
+
+    <!-- ======= Detail ======= -->
+    <div class="container detail-grid">
+      <aside class="detail-aside">
+        <div class="aside-card">
+          <h4>Weitere Projekte</h4>
+          <ul>
+            <li><a href="portfolio-dl.html">Deep Learning Library</a></li>
+            <li><a href="portfolio-llm.html">LLM Evaluation</a></li>
+            <li><a href="portfolio-evaluation.html">Evaluation Suite</a></li>
+            <li><a href="portfolio-ba-thesis.html" class="active">BA-Thesis – Sturzgefährdung</a></li>
+            <li><a href="portfolio-netzwerk.html">Netzwerktechnik – Atruvia</a></li>
+            <li><a href="portfolio-fullstack.html">Fullstack-Entwicklung</a></li>
+          </ul>
+        </div>
+        <div class="aside-card">
+          <h4>Interesse?</h4>
+          <p style="font-size:.88rem;margin:4px 10px 14px">
+            Sie arbeiten mit hochfrequenten Sensordaten – Mobilität, Maschinen, Netzwerke – und
+            wollen Anomalien ohne Label-Aufwand erkennen? Lassen Sie uns über eine Lösung sprechen.
+          </p>
+          <a href="mailto:hempelmann.niels@gmail.com" class="btn btn-primary btn-sm" style="margin:0 10px 10px">E-Mail schreiben</a>
+        </div>
+      </aside>
+
+      <div class="detail-content">
+        <div class="content-card">
+          <h2>Ausgangslage: Sturzgefährdung statt Sturzerkennung</h2>
+          <p>
+            Die meisten sturzbezogenen KI-Systeme reagieren erst, wenn der Sturz bereits passiert ist.
+            Meine Bachelorarbeit fragt die Stufe davor ab: Lassen sich aus dem täglichen
+            Bewegungsverlauf Hinweise auf erhöhte Sturzgefährdung ablesen, bevor es zu einem
+            Sturz kommt? Bisherige Ansätze stoßen dabei an Grenzen: Feature-basierte Verfahren
+            erreichen rund 85&nbsp;% Genauigkeit (Klein, 2023), liefern aber eine Just-in-time-Analyse
+            einzelner Gänge statt einer präventiven Aussage; klassische neuronale Netze auf
+            Segmentdaten merken sich vor allem Patienten-Identitäten statt Gangmuster (Marggraff,
+            2023). Genau hier setzt der mustergetriebene Deep-Learning-Ansatz an: Das Modell lernt
+            Repräsentationen direkt aus der Rohzeitreihe – ohne manuelles Feature-Engineering.
+          </p>
+          <p>
+            Datengrundlage ist der öffentliche
+            <a href="https://physionet.org/content/ltmm/" target="_blank" rel="noopener">LTMM-Datensatz
+            (Long Term Movement Monitoring, PhysioNet)</a>: 71 ältere, selbstständig lebende Personen
+            (65–87 Jahre) trugen drei Tage lang einen Inertialsensor am unteren Rücken; die Einteilung
+            in Fallers und Non-Fallers beruht auf der Selbstauskunft (mindestens zwei Stürze im
+            zurückliegenden Jahr). Der Datensatz enthält bewusst <em>keine</em> inszenierten Stürze –
+            analysiert werden Verlaufsmuster des Alltags: Ruhe- und Gehphasen, Tagesrhythmik, Drifts
+            in der Motorik. Die Rohsignale werden per Z-Score normalisiert und über ein
+            Sliding-Window-Verfahren (128 Schritte, Stride 64) in Tensoren überführt; die Aufteilung
+            in Trainings-, Validierungs- und Testset erfolgt strikt auf zusammenhängenden Blöcken,
+            um Data Leakage zu verhindern.
+          </p>
+          <p>
+            Umgesetzt ist die Arbeit als eigenständige PyTorch-Pipeline: ein LSTM-Autoencoder mit
+            L1-Regularisierung und ein Decoder-Only-Transformer mit Patching (nach PatchTST, Nie
+            et&nbsp;al. 2023) – kontinuierliche Sensordaten werden in Patches zu „Wörtern der
+            Motorik“ zusammengefasst, was die Attention-Komplexität von O(L²) auf O((L/P)²) senkt
+            und lokale Muster mit globalem Kontext verbindet. Der Code inklusive Konfigurationen,
+            Unit-Tests und Inferenz-Skript ist öffentlich:
+            <a href="https://github.com/hemniels/deep-learning-erkennung-sturzgefaehrdung" target="_blank" rel="noopener">deep-learning-erkennung-sturzgefaehrdung auf GitHub</a>.
+          </p>
+
+          <ul>
+            <li>
+              <span class="check-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>Zwei Aufgaben in einem Framework: autoregressive Vorhersage (Forecast) und unüberwachte Anomalieerkennung über Rekonstruktionsfehler mit Grenzwert µ&nbsp;+&nbsp;3σ</span>
+            </li>
+            <li>
+              <span class="check-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>Decoder-Only-Transformer mit Patching und kausaler Maske – Transfer von NLP-Architekturen auf hochfrequente Sensordaten</span>
+            </li>
+            <li>
+              <span class="check-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>Bewusst kompakte Modelle (rund 1,1 Mio. Parameter): Lernfähigkeit und Generalisierung statt Hyperskalierung – trainiert auf einer 4-GB-GPU</span>
+            </li>
+          </ul>
+
+          <div class="feature-grid">
+            <div class="feature-item">
+              <h4>Datengrundlage (LTMM)</h4>
+              <p>71 Personen · 65–87 Jahre · Inertialsensor am unteren Rücken · 3 Tage Alltagsdaten · Fallers/Non-Fallers nach zurückliegenden Stürzen, keine inszenierten Stürze.</p>
+            </div>
+            <div class="feature-item">
+              <h4>Vorverarbeitung</h4>
+              <p>Z-Score-Normalisierung je Kanal (persistierter Scaler) · Sliding Window 128/64 · Tensor N×L×C mit 6 Sensorkanälen · Block-Splits gegen Data Leakage.</p>
+            </div>
+            <div class="feature-item">
+              <h4>Architekturen</h4>
+              <p>LSTM-Autoencoder (L1, LayerNorm) vs. Decoder-Only-Transformer (Patching, 32 Layer, 4 Heads, d_model 64) · AdamW, CosineAnnealingLR, Gradient Clipping.</p>
+            </div>
+            <div class="feature-item">
+              <h4>Bewertung</h4>
+              <p>Test-MSE je Aufgabe · Grenzwert µ+3σ · Anomalienanteile und Maximalfehler je Patient (CO005, FL020) · über 200.000 Fenster pro Patient in der Inferenz.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-card">
+          <h3>Ergebnis 1 · Forecast auf einem Sensor-Kanal: Transformer gegen LSTM</h3>
+          <p>
+            So arbeitet das Verfahren an einem Beispiel-Fenster: Links der Kontext – 128 Zeitschritte
+            eines Z-normalisierten Sensor-Kanals (die Fensterlänge der Arbeit) – rechts die
+            autoregressive Fortschreibung über 16/32/64 Schritte (die Patch-Länge beträgt 16).
+            Der Decoder-Only-Transformer bleibt eng am Ist-Verlauf, der LSTM-Autoencoder driftet
+            sichtbar weg. Die Kennzahlen unten sind aus dem dargestellten Fenster berechnet; die
+            Test-MSEs der Arbeit liegen in derselben Größenordnung (0.0138 gegenüber 0.3635).
+          </p>
+
+          <div class="demo-status">
+            <span class="status-pill" id="fcStatus">Statische Ansicht · Daten fix auf der Seite</span>
+            <div class="stat-row">
+              <span class="stat-chip">MSE im Fenster (Transformer)<strong id="statMseT">–</strong></span>
+              <span class="stat-chip">MSE im Fenster (LSTM-AE)<strong id="statMseL">–</strong></span>
+              <span class="stat-chip">Horizont<strong id="statHorizon">–</strong></span>
+            </div>
+          </div>
+
+          <div class="demo-controls">
+            <div class="demo-controls" id="windowToggle" role="group" aria-label="Beispiel-Fenster wählen">
+              <button class="btn btn-outline btn-sm is-active" type="button" data-window="A" aria-pressed="true">Fenster A · Ruhelage/Gehen</button>
+              <button class="btn btn-outline btn-sm" type="button" data-window="B" aria-pressed="false">Fenster B · Aktivphase</button>
+            </div>
+            <div class="demo-controls" id="horizonToggle" role="group" aria-label="Prognosehorizont wählen">
+              <button class="btn btn-outline btn-sm" type="button" data-h="16" aria-pressed="false">16 Schritte</button>
+              <button class="btn btn-outline btn-sm" type="button" data-h="32" aria-pressed="false">32 Schritte</button>
+              <button class="btn btn-outline btn-sm is-active" type="button" data-h="64" aria-pressed="true">64 Schritte</button>
+            </div>
+          </div>
+
+          <p class="demo-note" id="fcCaption" style="margin-top:0">Fenster A · Ruhelage und Gehen · Horizont 64 Schritte</p>
+
+          <div class="ts-canvas-wrap" id="fcWrap">
+            <svg id="fcSvg" viewBox="0 0 820 330" width="100%" style="display:block" role="img" aria-label="Sensor-Kanal mit autoregressivem Forecast: Transformer und LSTM-Autoencoder im Vergleich zum Ist-Verlauf"></svg>
+          </div>
+          <div class="chart-legend">
+            <span><span class="legend-dot" style="background:#b34a25"></span>Kontext (128 Schritte)</span>
+            <span><span class="legend-dot" style="background:#26221c"></span>Ist-Verlauf (Evaluation)</span>
+            <span><span class="legend-dot" style="background:#3e6e8e"></span>Forecast (Decoder-Only-Transformer)</span>
+            <span><span class="legend-dot" style="background:#8e8676"></span>Forecast (LSTM-Autoencoder)</span>
+            <span><span class="legend-dot" style="background:transparent;border:1.5px dashed #8f8574"></span>Jetzt (Kontextende)</span>
+          </div>
+
+          <p class="demo-note">
+            Hinweis: Illustrative Beispielreihe – deterministisch simuliert im Stil des
+            LTMM-Datensatzes. Es sind keine Patientendaten und es findet keine Inferenz im Browser
+            statt: Alle Kurven liegen als fixe Arrays (<code>ts-data.js</code>) auf der Seite, damit
+            die Visualisierung auf GitHub Pages ohne Server läuft. Die echte Evaluation läuft
+            Python-seitig im <a href="https://github.com/hemniels/deep-learning-erkennung-sturzgefaehrdung" target="_blank" rel="noopener">Code-Repository</a>.
+          </p>
+        </div>
+
+        <div class="demo-card">
+          <h3>Ergebnis 2 · Anomalieerkennung: Rekonstruktionsfehler und Grenzwert µ + 3σ</h3>
+          <p>
+            Das zweite Paradigma ist unüberwacht: Das Modell rekonstruiert normale
+            Bewegungssequenzen; Abweichungen, die sich nicht auf die gelernte Repräsentation
+            abbilden lassen, erzeugen einen hohen Rekonstruktionsfehler. Der Grenzwert wird
+            statistisch nach dem Training gesetzt (µ + 3σ). Der Chart zeigt beide Architekturen im
+            direkten Vergleich: Der Transformer rekonstruiert den Normalzustand so präzise, dass
+            sein Grenzwert eng liegt und echte Abweichungen als klarer Peak auffallen – das LSTM
+            streut breit und schlägt häufiger Alarm. Umschalten zwischen dem Nicht-Faller CO005
+            und dem Faller FL020.
+          </p>
+
+          <div class="demo-status">
+            <span class="status-pill" id="anStatus">Segment-Statistiken passend zur Patienten-Inferenz der Arbeit</span>
+            <div class="stat-row">
+              <span class="stat-chip">Grenzwert τ (Transformer)<strong id="statTauT">–</strong></span>
+              <span class="stat-chip">Grenzwert τ (LSTM-AE)<strong id="statTauL">–</strong></span>
+              <span class="stat-chip">Anomalien im Segment<strong id="statAnom">–</strong></span>
+            </div>
+          </div>
+
+          <div class="demo-controls">
+            <div class="demo-controls" id="patientToggle" role="group" aria-label="Patient wählen">
+              <button class="btn btn-outline btn-sm is-active" type="button" data-patient="CO005" aria-pressed="true">CO005 · Nicht-Faller</button>
+              <button class="btn btn-outline btn-sm" type="button" data-patient="FL020" aria-pressed="false">FL020 · Faller</button>
+            </div>
+          </div>
+
+          <p class="demo-note" id="anCaption" style="margin-top:0">Patient CO005 · Segment mit 1250 Fenstern</p>
+
+          <div class="ts-canvas-wrap" id="anWrap">
+            <svg id="anSvg" viewBox="0 0 820 300" width="100%" style="display:block" role="img" aria-label="Rekonstruktionsfehler je Fenster mit Grenzwerten für Transformer und LSTM-Autoencoder"></svg>
+          </div>
+          <div class="chart-legend">
+            <span><span class="legend-dot" style="background:#3e6e8e"></span>Fehler (Transformer)</span>
+            <span><span class="legend-dot" style="background:#8e8676"></span>Fehler (LSTM-AE)</span>
+            <span><span class="legend-dot" style="background:transparent;border:1.5px dashed #3e6e8e"></span>τ Transformer (µ+3σ)</span>
+            <span><span class="legend-dot" style="background:transparent;border:1.5px dashed #8e8676"></span>τ LSTM (µ+3σ)</span>
+            <span><span class="legend-dot" style="background:#b34a25"></span>Anomalie (über τ)</span>
+          </div>
+
+          <p class="demo-note">
+            Hinweis: Illustrativer Ausschnitt mit den Statistiken der Arbeit: Für CO005 berechnet
+            der Transformer einen Grenzwert von τ&nbsp;=&nbsp;0.3258 bei 169 Anomalien (0,08&nbsp;% der
+            203.676 Fenster), das LSTM τ&nbsp;=&nbsp;2.3026 bei 352 Anomalien (0,17&nbsp;%). Für FL020:
+            τ&nbsp;=&nbsp;0.1505 mit 195 Anomalien (0,09&nbsp;%) gegenüber τ&nbsp;=&nbsp;1.5384 mit 735 Anomalien
+            (0,35&nbsp;%). Es sind keine Patientendaten; die Kennzahlen stammen aus den
+            Inferenz-Tabellen 3–10 der Arbeit.
+          </p>
+        </div>
+
+        <div class="content-card">
+          <h2>Ehrliche Einordnung: Grenzen und nächste Schritte</h2>
+          <p>
+            Was die Arbeit leistet – und was nicht: Das Forecast-Modell schreibt die physiologische
+            Dynamik fort und kann erhöhte Risikozustände und auffällige Abweichungen sichtbar
+            machen; den konkreten Sturzzeitpunkt vorherzusagen ist methodisch ausgeschlossen, weil
+            singuläre Sturzereignisse oft von äußeren Faktoren getriggert werden. Der statische
+            Grenzwert µ&nbsp;+&nbsp;3σ berücksichtigt keine zirkadiane Varianz – dynamische,
+            nicht-parametrische Thresholding-Verfahren (Hundman et&nbsp;al., 2018) sind der logische
+            nächste Schritt. Und weil das System unüberwacht arbeitet, fehlt eine klinische Ground
+            Truth: Welche der detektierten Peaks medizinisch relevant sind, kann nur eine
+            ärztliche Validierung zeigen.
+          </p>
+          <p>
+            Der Ausblick der Arbeit: dynamische Schwellenwerte, ein angereicherter Trainingstensor
+            und Edge-Inferenz auf dem Wearable selbst – Quantisierung und Pruning, für die das
+            Patching die Attention-Matrix bereits klein hält. Für dieses Portfolio gilt: keine
+            klinischen Aussagen, keine Inferenz im Browser – die Visualisierungen sind als
+            Illustration gekennzeichnet. Wer die Zahlen prüfen möchte, findet im
+            <a href="https://github.com/hemniels/deep-learning-erkennung-sturzgefaehrdung" target="_blank" rel="noopener">Code-Repository auf GitHub</a>
+            alles reproduzierbar: JSON-Konfigurationen, Notebooks mit Trainingsverläufen,
+            Unit-Tests und die Inferenz-Skripte.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ======= Footer ======= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="../../index.html#hero" class="logo">hemniels<span class="dot">.</span></a>
+          <p style="margin-top:14px">
+            Deep Learning &amp; Fullstack-Entwicklung aus Münster.
+            Transformer-Modelle für Zeitreihen, Evaluations-Suiten für LLMs und KI-Infrastruktur
+            mit Blick auf EU AI Act und DSGVO.
+          </p>
+          <div class="footer-social">
+            <a href="https://github.com/hemniels" target="_blank" rel="noopener" aria-label="GitHub-Profil von Niels Hempelmann">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.95.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.2.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </a>
+            <a href="mailto:hempelmann.niels@gmail.com" aria-label="E-Mail an Niels Hempelmann schreiben">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="../../index.html#hero">Start</a></li>
+            <li><a href="../../index.html#ueber-mich">Über mich</a></li>
+            <li><a href="../../index.html#projekte">Projekte</a></li>
+            <li><a href="../../index.html#faq">FAQ</a></li>
+            <li><a href="../../index.html#kontakt">Kontakt</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Projekte</h4>
+          <ul class="footer-links">
+            <li><a href="portfolio-dl.html">Deep Learning Library</a></li>
+            <li><a href="portfolio-llm.html">LLM Evaluation</a></li>
+            <li><a href="portfolio-evaluation.html">Evaluation Suite</a></li>
+            <li><a href="portfolio-ba-thesis.html">BA-Thesis – Sturzgefährdung</a></li>
+            <li><a href="portfolio-netzwerk.html">Netzwerktechnik – Atruvia</a></li>
+            <li><a href="portfolio-fullstack.html">Fullstack-Entwicklung</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Rechtliches</h4>
+          <ul class="footer-links">
+            <li><a href="../../impressum.html">Impressum</a></li>
+            <li><a href="../../datenschutz.html">Datenschutz</a></li>
+          </ul>
+          <p style="margin-top:16px;font-size:.85rem">
+            Diese Seite läuft ohne Tracking, ohne Cookies und ohne externe Dienste.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Niels Hempelmann. Alle Rechte vorbehalten.</span>
+        <span>Eigenes Design – umgesetzt ohne Framework.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#inhalt" id="scroll-top" class="scroll-top" aria-label="Nach oben scrollen">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </a>
+
+  <script src="../../assets/js/main.js" defer></script>
+  <script src="../../assets/js/ts-data.js" defer></script>
+  <script src="../../assets/js/portfolio-ba.js" defer></script>
+</body>
+
+</html>

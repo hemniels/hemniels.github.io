@@ -1,210 +1,229 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>hemniels - fullstack</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+  <title>Fullstack-Entwicklung &amp; Automatisierung | Niels Hempelmann – Münster</title>
+  <meta name="description" content="Fullstack-Entwicklung mit Fokus auf Automatisierung und KI-Integration: API-Design, CI/CD, n8n und UiPath – von Niels Hempelmann aus Münster.">
+  <meta name="author" content="Niels Hempelmann">
+  <meta name="theme-color" content="#fbf8f2">
 
-  <!-- Favicons -->
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:url" content="https://hemniels.github.io/html/portfolio/portfolio-fullstack.html">
+  <meta property="og:title" content="Fullstack-Entwicklung &amp; Automatisierung – Niels Hempelmann">
+  <meta property="og:description" content="ML-Modelle über stabile API-Endpunkte integrieren – inklusive CI/CD und Container-Deployments.">
+  <meta property="og:image" content="https://hemniels.github.io/assets/img/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="canonical" href="https://hemniels.github.io/html/portfolio/portfolio-fullstack.html">
+
   <link href="../../assets/img/favicon.png" rel="icon">
   <link href="../../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Jost:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="../../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="../../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="../../assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="../../assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="../../assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Main CSS File -->
+  <link rel="preload" href="../../assets/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/Inter-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/JetBrainsMono-400.woff2" as="font" type="font/woff2" crossorigin>
   <link href="../../assets/css/main.css" rel="stylesheet">
-
-  <!-- =======================================================
-  * Template Name: Arsha
-  * Template URL: https://bootstrapmade.com/arsha-free-bootstrap-html-template-corporate/
-  * Updated: Jun 29 2024 with Bootstrap v5.3.3
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
 </head>
 
-<body class="service-details-page">
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
-  <header id="header" class="header d-flex align-items-center sticky-top">
-    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+  <!-- ======= Header ======= -->
+  <header id="header" class="header">
+    <div class="container header-inner">
+      <a href="../../index.html#hero" class="logo" aria-label="hemniels – zur Startseite">hemniels<span class="dot">.</span></a>
 
-      <a href="../../index.html#hero" class="logo d-flex align-items-center me-auto">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <!-- <img src="assets/img/logo.png" alt=""> -->
-        <h1 class="sitename">hemniels</h1>
-      </a>
-
-      <nav id="navmenu" class="navmenu">
+      <nav id="navmenu" class="navmenu" aria-label="Hauptnavigation">
         <ul>
-          <li><a href="../../index.html#hero" class="active">Home</a></li>
-          <li><a href="../../index.html#about">About</a></li>
-          <li class="dropdown"><a href="../../index.html#services"><span>Services</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+          <li><a href="../../index.html#hero">Start</a></li>
+          <li><a href="../../index.html#ueber-mich">Über mich</a></li>
+          <li class="dropdown">
+            <a href="../../index.html#projekte"><span>Projekte</span> <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
             <ul>
-              <a href="../portfolio/portfolio-dl.html">DL Library</a>
-              <a href="../portfolio/portfolio-llm.html">LLM Evaluation</a>
-              <a href="../portfolio/portfolio-infrastruktur.html">Beratung - Infrastruktur</a>
-              <a href="../portfolio/portfolio-fullstack.html">Fullstack Entwicklung</a>
+              <li><a href="portfolio-dl.html">Deep Learning Library</a></li>
+              <li><a href="portfolio-llm.html">LLM Evaluation</a></li>
+              <li><a href="portfolio-evaluation.html">Evaluation Suite</a></li>
+<li><a href="portfolio-ba-thesis.html">BA-Thesis – Sturzgefährdung</a></li>
+              <li><a href="portfolio-netzwerk.html">Netzwerktechnik – Atruvia</a></li>
+              <li><a href="portfolio-fullstack.html">Fullstack-Entwicklung</a></li>
             </ul>
           </li>
-          <li><a href="../../index.html#team">Team</a></li>
-          <li><a href="../../index.html#contact">Kontakt</a></li>
+          <li><a href="../../index.html#faq">FAQ</a></li>
+          <li><a href="../../index.html#kontakt">Kontakt</a></li>
         </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
-      <a class="btn-getstarted" href="../../index.html#about">Get Started</a>
 
-    </div>  </header>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="navmenu" aria-label="Menü öffnen oder schließen">
+        <span></span><span></span><span></span>
+      </button>
 
-  <main class="main">
+      <a class="btn btn-primary btn-header" href="../../index.html#kontakt">Kontakt aufnehmen</a>
+    </div>
+  </header>
 
-    <!-- Page Title -->
-    <div class="page-title" data-aos="fade">
+  <main id="inhalt">
+    <!-- ======= Seitenkopf ======= -->
+    <div class="page-hero">
       <div class="container">
-        <nav class="breadcrumbs">
-          <ol>
-            <li><a href="../../index.html#hero">Home</a></li>
-            <li class="current">Service Details</li>
-          </ol>
+        <nav class="breadcrumbs" aria-label="Brotkrumen-Navigation">
+          <a href="../../index.html#hero">Start</a> / <a href="../../index.html#projekte">Projekte</a> / Fullstack-Entwicklung
         </nav>
-        <h1>Fullstack Software Entwicklung</h1>
+        <h1>Fullstack-Softwareentwicklung</h1>
+        <p class="lead">
+          Automatisierung von Arbeitsschritten und KI-Integration –
+          von Python-API-Endpoints bis zu n8n- und UiPath-Workflows.
+        </p>
       </div>
-    </div><!-- End Page Title -->
+    </div>
 
-    <!-- Service Details Section -->
-    <section id="service-details" class="service-details section">
-
-      <div class="container">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
-            <div class="services-list">
-              <a href="../portfolio/portfolio-dl.html">DL Library</a>
-              <a href="../portfolio/portfolio-llm.html">LLM Evaluation</a>
-              <a href="../portfolio/portfolio-infrastruktur.html">Beratung - Infrastruktur</a>
-              <a href="../portfolio/portfolio-fullstack.html">Fullstack Entwicklung</a>
-            </div>
-
-            <h4>Automatisierung ihrer Arbeitsschritte.</h4>
-            <p>Sie wollen den Automatisierungsgrad ihres Unternehmens erhöhen?
-              Egal ob Python API Endpoint oder n8n/UIPath Automatisierung, hier finden sie den richtigen Ansprechpartner.
-            </p>
-          </div>
-
-          <div class="col-lg-8" data-aos="fade-up" data-aos-delay="200">
-            <img src="../../assets/img/services/marketing.jpg" alt="" class="img-fluid services-img">
-            <h3>Fullstack Entwicklung mit Fokus auf Automatisierung und KI-Integration</h3>
-            <p>
-            Seit mehreren Jahren entwickle ich Softwarelösungen mit Fokus auf API-Design, Automatisierung und KI-Integration. Ein großer Teil meiner Arbeit besteht darin, Machine-Learning-Modelle über stabile API-Endpunkte in bestehende Produkte und Plattformen zu integrieren.
-            </p>
-            <p>
-            Neben KI-Projekten habe ich zahlreiche Features in Open-Source- und Produktionsprojekten entwickelt, getestet und erfolgreich deployed. Dazu gehören CI/CD-Pipelines, Container-basierte Deployments sowie moderne DevOps-Workflows.
-
-            Mein Fokus liegt darauf, nicht nur funktionierenden Code zu schreiben, sondern nachhaltige und wartbare Systeme zu bauen, die langfristig in Produktion bestehen können.
-            </p>
-          </div>
-
+    <!-- ======= Detail ======= -->
+    <div class="container detail-grid">
+      <aside class="detail-aside">
+        <div class="aside-card">
+          <h4>Weitere Projekte</h4>
+          <ul>
+            <li><a href="portfolio-dl.html">Deep Learning Library</a></li>
+            <li><a href="portfolio-llm.html">LLM Evaluation</a></li>
+            <li><a href="portfolio-evaluation.html">Evaluation Suite</a></li>
+<li><a href="portfolio-ba-thesis.html">BA-Thesis – Sturzgefährdung</a></li>
+            <li><a href="portfolio-netzwerk.html">Netzwerktechnik – Atruvia</a></li>
+            <li><a href="portfolio-fullstack.html" class="active">Fullstack-Entwicklung</a></li>
+          </ul>
         </div>
+        <div class="aside-card">
+          <h4>Interesse?</h4>
+          <p style="font-size:.88rem;margin:4px 10px 14px">
+            Sie wollen den Automatisierungsgrad Ihres Unternehmens erhöhen? Sprechen Sie mich an.
+          </p>
+          <a href="mailto:hempelmann.niels@gmail.com" class="btn btn-primary btn-sm" style="margin:0 10px 10px">E-Mail schreiben</a>
+        </div>
+      </aside>
 
+      <div class="detail-content">
+        <div class="content-card">
+          <h2>Fullstack-Entwicklung mit Fokus auf Automatisierung und KI-Integration</h2>
+          <p>
+            Ein großer Teil meiner Arbeit besteht darin, Machine-Learning-Modelle über stabile
+            API-Endpunkte in bestehende Produkte und Plattformen zu integrieren: Python-Services
+            mit klaren Schnittstellen, Workflows in n8n und UiPath für Prozessautomatisierung und
+            Deployments über CI/CD und Container.
+          </p>
+          <p>
+            Neben KI-Projekten habe ich zahlreiche Features in Open-Source- und
+            Produktionsprojekten entwickelt, getestet und erfolgreich deployed. Dazu gehören
+            CI/CD-Pipelines, Container-basierte Deployments sowie moderne DevOps-Workflows.
+          </p>
+          <p>
+            Mein Fokus liegt darauf, nicht nur funktionierenden Code zu schreiben, sondern
+            nachhaltige und wartbare Systeme zu bauen, die langfristig in Produktion
+            bestehen können.
+          </p>
+          <ul>
+            <li>
+              <span class="check-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>Automatisierung von Arbeitsschritten (Python-API-Endpoints, n8n, UiPath)</span>
+            </li>
+            <li>
+              <span class="check-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>CI/CD-Pipelines und Container-basierte Deployments</span>
+            </li>
+            <li>
+              <span class="check-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>Integration von ML-Modellen in bestehende Produkte und Plattformen</span>
+            </li>
+          </ul>
+
+          <h3>So sieht eine typische Integration aus</h3>
+          <div class="sandbox-output" style="margin-top:16px">
+<div><span class="out-label">$</span> deploy --target container</div>
+<div style="margin-top:6px">POST /v1/predict      <span class="out-empty"># ML-Modell als API-Service</span></div>
+<div>POST /v1/agents/faq   <span class="out-empty"># Agent-Endpoint mit RAG</span></div>
+<div>CI/CD                 <span class="out-empty"># build → test → deploy</span></div>
+<div style="margin-top:6px"><span class="t-ok">✓</span> Modell in bestehende Anwendung integriert</div>
+          </div>
+          <p class="demo-note" style="margin-top:10px">
+            Vereinfachte Illustration eines Integrationsmusters.
+          </p>
+
+          <a href="mailto:hempelmann.niels@gmail.com" class="btn btn-primary">
+            Projekt besprechen
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          </a>
+        </div>
       </div>
-
-    </section><!-- /Service Details Section -->
-
+    </div>
   </main>
 
-  <footer id="footer" class="footer">
-
-    <div class="container footer-top">
-      <div class="row gy-4">
-        <div class="col-lg-4 col-md-6 footer-about">
-          <a href="index.html" class="d-flex align-items-center">
-            <span class="sitename">N. Hempelmann</span>
-          </a>
-          <div class="footer-contact pt-3">
-            <p>Münster, NRW. Germany</p>
-            <p><strong>Email:</strong> <span>hempelmann.niels@gmail.com</span></p>
+  <!-- ======= Footer ======= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="../../index.html#hero" class="logo">hemniels<span class="dot">.</span></a>
+          <p style="margin-top:14px">
+            Deep Learning &amp; Fullstack-Entwicklung aus Münster.
+            Transformer-Modelle für Zeitreihen, Evaluations-Suiten für LLMs und KI-Infrastruktur
+            mit Blick auf EU AI Act und DSGVO.
+          </p>
+          <div class="footer-social">
+            <a href="https://github.com/hemniels" target="_blank" rel="noopener" aria-label="GitHub-Profil von Niels Hempelmann">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.95.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.2.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </a>
+            <a href="mailto:hempelmann.niels@gmail.com" aria-label="E-Mail an Niels Hempelmann schreiben">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            </a>
           </div>
         </div>
 
-        <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Menu</h4>
-          <ul>
-            <li><i class="bi bi-chevron-right"></i> <a href="../../index.html#hero">Home</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="../../index.html#about">About us</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="../../index.html#contact">Kontakt</a></li>
+        <div>
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="../../index.html#hero">Start</a></li>
+            <li><a href="../../index.html#ueber-mich">Über mich</a></li>
+            <li><a href="../../index.html#projekte">Projekte</a></li>
+            <li><a href="../../index.html#faq">FAQ</a></li>
+            <li><a href="../../index.html#kontakt">Kontakt</a></li>
           </ul>
         </div>
 
-        <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Mein Portfolio</h4>
-          <ul>
-              <li><i class="bi bi-chevron-right"></i> <a href="../portfolio/portfolio-dl.html">DL Library</a></li>
-              <li><i class="bi bi-chevron-right"></i> <a href="../portfolio/portfolio-llm.html">LLM Evaluation</a></li>
-              <li><i class="bi bi-chevron-right"></i> <a href="../portfolio/portfolio-infrastruktur.html">Beratung - Infrastruktur</a></li>
-              <li><i class="bi bi-chevron-right"></i> <a href="../portfolio/portfolio-fullstack.html">Fullstack Entwicklung</a></li>        
+        <div>
+          <h4>Projekte</h4>
+          <ul class="footer-links">
+            <li><a href="portfolio-llm.html">LLM Evaluation</a></li>
+            <li><a href="portfolio-dl.html">Deep Learning Library</a></li>
+            <li><a href="portfolio-evaluation.html">Evaluation Suite</a></li>
+<li><a href="portfolio-ba-thesis.html">BA-Thesis – Sturzgefährdung</a></li>
+            <li><a href="portfolio-netzwerk.html">Netzwerktechnik – Atruvia</a></li>
+            <li><a href="portfolio-fullstack.html">Fullstack-Entwicklung</a></li>
           </ul>
         </div>
 
-        <div class="col-lg-4 col-md-12">
-          <h4>Follow Us</h4>
-          <p>Bleibe auf dem Laufenden.</p>
-          <div class="social-links d-flex">
-            <a href="https://google.com"><i class="bi bi-twitter-x"></i></a>
-            <a href="https://google.com"><i class="bi bi-facebook"></i></a>
-            <a href="https://google.com"><i class="bi bi-instagram"></i></a>
-            <a href="https://google.com"><i class="bi bi-linkedin"></i></a>
-          </div>
+        <div>
+          <h4>Rechtliches</h4>
+          <ul class="footer-links">
+            <li><a href="../../impressum.html">Impressum</a></li>
+            <li><a href="../../datenschutz.html">Datenschutz</a></li>
+          </ul>
+          <p style="margin-top:16px;font-size:.85rem">
+            Diese Seite läuft ohne Tracking, ohne Cookies und ohne externe Dienste.
+          </p>
         </div>
+      </div>
 
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Niels Hempelmann. Alle Rechte vorbehalten.</span>
+        <span>Eigenes Design – umgesetzt ohne Framework.</span>
       </div>
     </div>
-
-    <div class="container copyright text-center mt-4">
-      <p>© <span>Copyright</span> <strong class="px-1 sitename">Arsha</strong> <span>All Rights Reserved</span></p>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you've purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
-      </div>
-    </div>
-
   </footer>
 
+  <a href="#inhalt" id="scroll-top" class="scroll-top" aria-label="Nach oben scrollen">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </a>
 
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Preloader -->
-  <div id="preloader"></div>
-
-  <!-- Vendor JS Files -->
-  <script src="../../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="../../assets/vendor/php-email-form/validate.js"></script>
-  <script src="../../assets/vendor/aos/aos.js"></script>
-  <script src="../../assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="../../assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="../../assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="../../assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="../../assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-
-  <!-- Main JS File -->
   <script src="../../assets/js/main.js"></script>
-
 </body>
 
 </html>

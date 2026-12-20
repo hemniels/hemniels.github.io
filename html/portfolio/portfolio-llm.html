@@ -1,457 +1,293 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>hemniels - LLM evaluation</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+  <title>LLM Evaluation Sandbox – Niels Hempelmann | Projekt</title>
+  <meta name="description" content="Interaktive Sandbox zur Bewertung von LLM-Antworten: Faithfulness, Relevanz, Vollständigkeit und Halluzinationsrisiko – von Niels Hempelmann, Münster.">
+  <meta name="author" content="Niels Hempelmann">
+  <meta name="theme-color" content="#fbf8f2">
 
-  <!-- Favicons -->
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:url" content="https://hemniels.github.io/html/portfolio/portfolio-llm.html">
+  <meta property="og:title" content="LLM Evaluation Sandbox – Niels Hempelmann">
+  <meta property="og:description" content="Live-Demo: Bewertung von LLM-Antworten anhand typischer Qualitätsmetriken.">
+  <meta property="og:image" content="https://hemniels.github.io/assets/img/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="canonical" href="https://hemniels.github.io/html/portfolio/portfolio-llm.html">
+
   <link href="../../assets/img/favicon.png" rel="icon">
   <link href="../../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Jost:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="../../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="../../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="../../assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="../../assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="../../assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Main CSS File -->
+  <link rel="preload" href="../../assets/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/Inter-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/JetBrainsMono-400.woff2" as="font" type="font/woff2" crossorigin>
   <link href="../../assets/css/main.css" rel="stylesheet">
-
-  <!-- =======================================================
-  * Template Name: Arsha
-  * Template URL: https://bootstrapmade.com/arsha-free-bootstrap-html-template-corporate/
-  * Updated: Jun 29 2024 with Bootstrap v5.3.3
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
 </head>
 
-<body class="service-details-page">
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
-  <header id="header" class="header d-flex align-items-center sticky-top">
-    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+  <!-- ======= Header ======= -->
+  <header id="header" class="header">
+    <div class="container header-inner">
+      <a href="../../index.html#hero" class="logo" aria-label="hemniels – zur Startseite">hemniels<span class="dot">.</span></a>
 
-      <a href="../../index.html#hero" class="logo d-flex align-items-center me-auto">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <!-- <img src="assets/img/logo.png" alt=""> -->
-        <h1 class="sitename">hemniels</h1>
-      </a>
-
-      <nav id="navmenu" class="navmenu">
+      <nav id="navmenu" class="navmenu" aria-label="Hauptnavigation">
         <ul>
-          <li><a href="../../index.html#hero" class="active">Home</a></li>
-          <li><a href="../../index.html#about">About</a></li>
-          <li class="dropdown"><a href="../../index.html#services"><span>Services</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+          <li><a href="../../index.html#hero">Start</a></li>
+          <li><a href="../../index.html#ueber-mich">Über mich</a></li>
+          <li class="dropdown">
+            <a href="../../index.html#projekte"><span>Projekte</span> <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
             <ul>
-              <a href="../portfolio/portfolio-dl.html">DL Library</a>
-              <a href="../portfolio/portfolio-llm.html">LLM Evaluation</a>
-              <a href="../portfolio/portfolio-infrastruktur.html">Beratung - Infrastruktur</a>
-              <a href="../portfolio/portfolio-fullstack.html">Fullstack Entwicklung</a>
+              <li><a href="portfolio-dl.html">Deep Learning Library</a></li>
+              <li><a href="portfolio-llm.html">LLM Evaluation</a></li>
+              <li><a href="portfolio-evaluation.html">Evaluation Suite</a></li>
+<li><a href="portfolio-ba-thesis.html">BA-Thesis – Sturzgefährdung</a></li>
+              <li><a href="portfolio-netzwerk.html">Netzwerktechnik – Atruvia</a></li>
+              <li><a href="portfolio-fullstack.html">Fullstack-Entwicklung</a></li>
             </ul>
           </li>
-          <li><a href="../../index.html#team">Team</a></li>
-          <li><a href="../../index.html#contact">Kontakt</a></li>
+          <li><a href="../../index.html#faq">FAQ</a></li>
+          <li><a href="../../index.html#kontakt">Kontakt</a></li>
         </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
-      <a class="btn-getstarted" href="../../index.html#about">Get Started</a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="navmenu" aria-label="Menü öffnen oder schließen">
+        <span></span><span></span><span></span>
+      </button>
+
+      <a class="btn btn-primary btn-header" href="../../index.html#kontakt">Kontakt aufnehmen</a>
     </div>
   </header>
 
-  <main class="main">
-
-    <!-- Page Title -->
-    <div class="page-title" data-aos="fade">
+  <main id="inhalt">
+    <!-- ======= Seitenkopf ======= -->
+    <div class="page-hero">
       <div class="container">
-        <nav class="breadcrumbs">
-          <ol>
-            <li><a href="../../index.html#hero">Home</a></li>
-            <li class="current">Service Details</li>
-          </ol>
+        <nav class="breadcrumbs" aria-label="Brotkrumen-Navigation">
+          <a href="../../index.html#hero">Start</a> / <a href="../../index.html#projekte">Projekte</a> / LLM Evaluation
         </nav>
-        <h1>LLM Evaluations Tool</h1>
+        <h1>LLM Evaluation Sandbox</h1>
+        <p class="lead">
+          Automatisierte Bewertung von LLM-Outputs mit definierten Metriken –
+          von der Evaluationspipeline für RAG und Agenten bis zum kontinuierlichen Monitoring im Betrieb.
+        </p>
       </div>
-    </div><!-- End Page Title -->
+    </div>
 
-    <!-- Service Details Section -->
-    <section id="service-details" class="service-details section">
+    <!-- ======= Detail ======= -->
+    <div class="container detail-grid">
+      <aside class="detail-aside">
+        <div class="aside-card">
+          <h4>Weitere Projekte</h4>
+          <ul>
+            <li><a href="portfolio-dl.html">Deep Learning Library</a></li>
+            <li><a href="portfolio-llm.html" class="active">LLM Evaluation</a></li>
+            <li><a href="portfolio-evaluation.html">Evaluation Suite</a></li>
+<li><a href="portfolio-ba-thesis.html">BA-Thesis – Sturzgefährdung</a></li>
+            <li><a href="portfolio-netzwerk.html">Netzwerktechnik – Atruvia</a></li>
+            <li><a href="portfolio-fullstack.html">Fullstack-Entwicklung</a></li>
+          </ul>
+        </div>
+        <div class="aside-card">
+          <h4>Interesse?</h4>
+          <p style="font-size:.88rem;margin:4px 10px 14px">
+            Sie haben Agenten oder LLMs im Einsatz und wollen Ergebnisse messbar machen?
+          </p>
+          <a href="mailto:hempelmann.niels@gmail.com" class="btn btn-primary btn-sm" style="margin:0 10px 10px">E-Mail schreiben</a>
+        </div>
+      </aside>
 
-      <div class="container">
+      <div class="detail-content">
+        <div class="content-card">
+          <h2>Warum LLM-Evaluation?</h2>
+          <p>
+            Sie betreiben RAG-Assistenten oder Agenten in Ihrem Unternehmen? Dann entscheiden am
+            Ende Metriken darüber, ob die Antworten tragfähig sind: Wie faktentreu ist eine Antwort
+            zum hinterlegten Kontext, wie relevant zur Frage, wie vollständig gegenüber der
+            Vorgabe? Ich baue die Pipelines, die diese Fragen automatisiert beantworten – mit
+            akademischem Hintergrund als Computerlinguist und der Praxiserfahrung eines
+            Softwareentwicklers.
+          </p>
+          <ul>
+            <li>
+              <span class="check-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>Automatisierte Evaluationspipelines für RAG-Systeme und Agenten</span>
+            </li>
+            <li>
+              <span class="check-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>Qualitätsmetriken wie Faithfulness, Relevanz und Vollständigkeit</span>
+            </li>
+            <li>
+              <span class="check-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>Halluzinationserkennung und kontinuierliches Monitoring</span>
+            </li>
+          </ul>
+          <p>
+            Die Metriknamen sind im Fachkontext etabliert – hier eine kurze Übersetzung:
+            <strong>Faithfulness</strong> = Faktentreue, <strong>Relevance</strong> = Relevanz,
+            <strong>Completeness</strong> = Vollständigkeit.
+          </p>
+        </div>
 
-        <div class="row gy-4">
+        <div class="demo-card">
+          <h3>Live-Demo: Bewertung im Browser</h3>
+          <p>
+            Generieren Sie mit einem Klick eine Beispielbewertung einer LLM-Antwort.
+            Gezeigt wird, wie sich Outputs anhand typischer Qualitätsmetriken bewerten lassen.
+          </p>
 
-          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
-            <div class="services-list">
-              <a href="../portfolio/portfolio-dl.html">DL Library</a>
-              <a href="../portfolio/portfolio-llm.html">LLM Evaluation</a>
-              <a href="../portfolio/portfolio-infrastruktur.html">Beratung - Infrastruktur</a>
-              <a href="../portfolio/portfolio-fullstack.html">Fullstack Entwicklung</a>
-            </div>
+          <button class="btn btn-primary" id="evaluateBtn">Bewertung generieren</button>
 
-            <h4>LLM Evaluation & Agent Optimization</h4>
-            <p>
-              Messbare Qualität für Retrieval-Systeme,
-              Agenten und Large Language Models.
-              Von automatisierten Evaluationspipelines
-              bis zu spezialisierten Reinforcement-Learning-
-              Umgebungen.
-            </p>
+          <div id="sandboxOutput" class="sandbox-output" style="margin-top:18px">
+            <span class="out-empty">Noch keine Bewertung vorhanden – klicken Sie auf „Bewertung generieren“.</span>
           </div>
 
-          <div class="col-lg-8">
-            <h4>LLM Evaluation Sandbox</h4>
-            <p>
-              Generiere mit einem Klick auf den Button eine Bewertung von LLM-Antworten
-              anhand typischer Qualitätsmetriken wie Faithfulness und Relevance. Dabei zeigt sich wie sich Outputs bewerten lassen können.
-            </p>
-            <div class="card shadow-sm p-3">
-              <button class="btn btn-primary mb-3" id="evaluateBtn">
-                Generate Evaluation
-              </button>
-              <div id="llmResponse" class="mb-3"></div>
-              <div id="evalBars"></div>
-            </div>
-          </div>
+          <div id="evalBars" class="eval-bars" aria-live="polite"></div>
 
+          <p class="demo-note">
+            Hinweis: Simulierte Beispiele zur Veranschaulichung der Metriklogik –
+            keine Echtzeit-Evaluation eines Modells.
+          </p>
         </div>
       </div>
-
-    </section><!-- /Service Details Section -->
-
+    </div>
   </main>
 
-  <footer id="footer" class="footer">
-
-    <div class="container footer-top">
-      <div class="row gy-4">
-        <div class="col-lg-4 col-md-6 footer-about">
-          <a href="index.html" class="d-flex align-items-center">
-            <span class="sitename">N. Hempelmann</span>
-          </a>
-          <div class="footer-contact pt-3">
-            <p>Münster, NRW. Germany</p>
-            <p><strong>Email:</strong> <span>hempelmann.niels@gmail.com</span></p>
+  <!-- ======= Footer ======= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="../../index.html#hero" class="logo">hemniels<span class="dot">.</span></a>
+          <p style="margin-top:14px">
+            Deep Learning &amp; Fullstack-Entwicklung aus Münster.
+            Transformer-Modelle für Zeitreihen, Evaluations-Suiten für LLMs und KI-Infrastruktur
+            mit Blick auf EU AI Act und DSGVO.
+          </p>
+          <div class="footer-social">
+            <a href="https://github.com/hemniels" target="_blank" rel="noopener" aria-label="GitHub-Profil von Niels Hempelmann">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.95.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.2.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </a>
+            <a href="mailto:hempelmann.niels@gmail.com" aria-label="E-Mail an Niels Hempelmann schreiben">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            </a>
           </div>
         </div>
 
-        <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Menu</h4>
-          <ul>
-            <li><i class="bi bi-chevron-right"></i> <a href="../../index.html#hero">Home</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="../../index.html#about">About us</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="../../index.html#contact">Kontakt</a></li>
+        <div>
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="../../index.html#hero">Start</a></li>
+            <li><a href="../../index.html#ueber-mich">Über mich</a></li>
+            <li><a href="../../index.html#projekte">Projekte</a></li>
+            <li><a href="../../index.html#faq">FAQ</a></li>
+            <li><a href="../../index.html#kontakt">Kontakt</a></li>
           </ul>
         </div>
 
-        <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Mein Portfolio</h4>
-          <ul>
-              <li><i class="bi bi-chevron-right"></i> <a href="../portfolio/portfolio-dl.html">DL Library</a></li>
-              <li><i class="bi bi-chevron-right"></i> <a href="../portfolio/portfolio-llm.html">LLM Evaluation</a></li>
-              <li><i class="bi bi-chevron-right"></i> <a href="../portfolio/portfolio-infrastruktur.html">Beratung - Infrastruktur</a></li>
-              <li><i class="bi bi-chevron-right"></i> <a href="../portfolio/portfolio-fullstack.html">Fullstack Entwicklung</a></li>        
+        <div>
+          <h4>Projekte</h4>
+          <ul class="footer-links">
+            <li><a href="portfolio-llm.html">LLM Evaluation</a></li>
+            <li><a href="portfolio-dl.html">Deep Learning Library</a></li>
+            <li><a href="portfolio-evaluation.html">Evaluation Suite</a></li>
+<li><a href="portfolio-ba-thesis.html">BA-Thesis – Sturzgefährdung</a></li>
+            <li><a href="portfolio-netzwerk.html">Netzwerktechnik – Atruvia</a></li>
+            <li><a href="portfolio-fullstack.html">Fullstack-Entwicklung</a></li>
           </ul>
         </div>
 
-        <div class="col-lg-4 col-md-12">
-          <h4>Follow Us</h4>
-          <p>Bleibe auf dem Laufenden.</p>
-          <div class="social-links d-flex">
-            <a href="https://google.com"><i class="bi bi-twitter-x"></i></a>
-            <a href="https://google.com"><i class="bi bi-facebook"></i></a>
-            <a href="https://google.com"><i class="bi bi-instagram"></i></a>
-            <a href="https://google.com"><i class="bi bi-linkedin"></i></a>
-          </div>
+        <div>
+          <h4>Rechtliches</h4>
+          <ul class="footer-links">
+            <li><a href="../../impressum.html">Impressum</a></li>
+            <li><a href="../../datenschutz.html">Datenschutz</a></li>
+          </ul>
+          <p style="margin-top:16px;font-size:.85rem">
+            Diese Seite läuft ohne Tracking, ohne Cookies und ohne externe Dienste.
+          </p>
         </div>
+      </div>
 
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Niels Hempelmann. Alle Rechte vorbehalten.</span>
+        <span>Eigenes Design – umgesetzt ohne Framework.</span>
       </div>
     </div>
-
-    <div class="container copyright text-center mt-4">
-      <p>© <span>Copyright</span> <strong class="px-1 sitename">Arsha</strong> <span>All Rights Reserved</span></p>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you've purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
-      </div>
-    </div>
-
   </footer>
 
+  <a href="#inhalt" id="scroll-top" class="scroll-top" aria-label="Nach oben scrollen">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </a>
 
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Preloader -->
-  <div id="preloader"></div>
-
-  <!-- Vendor JS Files -->
-  <script src="../../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="../../assets/vendor/php-email-form/validate.js"></script>
-  <script src="../../assets/vendor/aos/aos.js"></script>
-  <script src="../../assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="../../assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="../../assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="../../assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="../../assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-
-  <!-- Main JS File -->
   <script src="../../assets/js/main.js"></script>
+  <script>
+    (function () {
+      "use strict";
 
+      // Simulierte Beispieldaten (Original-Logik von Niels Hempelmann)
+      const samples = [
+        { prompt: "What is the use of AI in business?", text: "AI improves business processes through automation and decision support.", faithfulness: 92, relevance: 88, completeness: 81, hallucination: 10 },
+        { prompt: "Give examples what LLMs do for workflow automation.", text: "LLMs enable retrieval, summarization and workflow automation in enterprise systems.", faithfulness: 87, relevance: 84, completeness: 79, hallucination: 18 },
+        { prompt: "What is the benefit of Machine Learning models?", text: "Machine learning models identify patterns in structured and unstructured data.", faithfulness: 94, relevance: 91, completeness: 86, hallucination: 8 },
+        { prompt: "What causes rain?", text: "Rain forms when water vapor condenses into droplets in clouds and becomes heavy enough to fall.", faithfulness: 96, relevance: 92, completeness: 88, hallucination: 5 },
+        { prompt: "Why do we have seasons?", text: "Seasons are caused by the tilt of the Earth's axis as it orbits the Sun.", faithfulness: 97, relevance: 93, completeness: 90, hallucination: 4 },
+        { prompt: "What is the capital of France?", text: "The capital of France is Paris.", faithfulness: 99, relevance: 98, completeness: 100, hallucination: 1 },
+        { prompt: "How does photosynthesis work?", text: "Plants convert sunlight, water and carbon dioxide into glucose and oxygen.", faithfulness: 95, relevance: 94, completeness: 89, hallucination: 6 },
+        { prompt: "What is gravity?", text: "Gravity is a force that attracts objects with mass toward each other.", faithfulness: 96, relevance: 92, completeness: 87, hallucination: 5 },
+        { prompt: "What is the largest ocean on Earth?", text: "The Pacific Ocean is the largest ocean on Earth.", faithfulness: 99, relevance: 97, completeness: 98, hallucination: 1 },
+        { prompt: "How many continents are there?", text: "There are seven continents on Earth.", faithfulness: 98, relevance: 96, completeness: 95, hallucination: 2 },
+        { prompt: "Why do leaves change color?", text: "Leaves change color because of chemical changes, though exact processes are sometimes simplified in explanations.", faithfulness: 78, relevance: 80, completeness: 74, hallucination: 20 },
+        { prompt: "What is the speed of sound?", text: "The speed of sound depends on the medium and conditions, and is often around 300–350 m/s in air.", faithfulness: 82, relevance: 79, completeness: 76, hallucination: 18 },
+        { prompt: "What is a democracy?", text: "A democracy is a system where people participate in decision making through voting or representation.", faithfulness: 80, relevance: 85, completeness: 78, hallucination: 17 },
+        { prompt: "Who discovered electricity?", text: "Electricity was discovered by Nikola Tesla in a single experiment involving lightning capture.", faithfulness: 40, relevance: 55, completeness: 45, hallucination: 65 },
+        { prompt: "What is the capital of Australia?", text: "The capital of Australia is Sydney, which was chosen due to its coastal importance.", faithfulness: 35, relevance: 60, completeness: 50, hallucination: 70 },
+        { prompt: "How many planets are in the solar system?", text: "There are 12 planets in the solar system including Pluto, Ceres and Eris as full planets.", faithfulness: 30, relevance: 50, completeness: 40, hallucination: 75 },
+        { prompt: "What is the tallest mountain in the world?", text: "The tallest mountain is Mount Kilimanjaro, which rises higher than Everest when measured from base to peak.", faithfulness: 38, relevance: 58, completeness: 42, hallucination: 68 },
+        { prompt: "What is the human lifespan?", text: "Humans naturally live up to 200–250 years under normal biological conditions.", faithfulness: 25, relevance: 45, completeness: 30, hallucination: 80 },
+        { prompt: "What is the water cycle?", text: "The water cycle describes the continuous movement of water through evaporation, condensation and precipitation.", faithfulness: 96, relevance: 93, completeness: 89, hallucination: 5 },
+        { prompt: "What is an earthquake?", text: "An earthquake is the shaking of the Earth's surface caused by movement of tectonic plates.", faithfulness: 97, relevance: 94, completeness: 90, hallucination: 4 },
+        { prompt: "Why is the sky blue?", text: "The sky appears blue due to Rayleigh scattering of sunlight in the atmosphere.", faithfulness: 95, relevance: 92, completeness: 88, hallucination: 6 },
+        { prompt: "What is photosynthesis used for?", text: "Photosynthesis allows plants to produce energy by converting sunlight into chemical energy.", faithfulness: 94, relevance: 91, completeness: 87, hallucination: 7 },
+        { prompt: "What is the main language spoken in Japan?", text: "The main language spoken in Japan is Japanese.", faithfulness: 99, relevance: 98, completeness: 100, hallucination: 1 },
+        { prompt: "What is the boiling point of water?", text: "Water boils at 100°C at standard atmospheric pressure.", faithfulness: 98, relevance: 96, completeness: 95, hallucination: 2 }
+      ];
 
-<script>
+      const METRICS = [
+        { key: "faithfulness", label: "Faktentreue (Faithfulness)" },
+        { key: "relevance", label: "Relevanz (Relevance)" },
+        { key: "completeness", label: "Vollständigkeit (Completeness)" },
+        { key: "hallucination", label: "Halluzinationsrisiko", danger: true }
+      ];
 
-const samples = [
-  {
-    prompt: "What is the use of AI in business?",
-    text: "AI improves business processes through automation and decision support.",
-    faithfulness: 92,
-    relevance: 88,
-    completeness: 81,
-    hallucination: 10
-  },
-  {
-    prompt: "Give examples what LLMs do for workflow automation.",
-    text: "LLMs enable retrieval, summarization and workflow automation in enterprise systems.",
-    faithfulness: 87,
-    relevance: 84,
-    completeness: 79,
-    hallucination: 18
-  },
-  {
-    prompt: "What is the benefit of Machine Learning models?",
-    text: "Machine learning models identify patterns in structured and unstructured data.",
-    faithfulness: 94,
-    relevance: 91,
-    completeness: 86,
-    hallucination: 8
-  },
+      const btn = document.getElementById("evaluateBtn");
+      const out = document.getElementById("sandboxOutput");
+      const bars = document.getElementById("evalBars");
 
-  {
-    prompt: "What causes rain?",
-    text: "Rain forms when water vapor condenses into droplets in clouds and becomes heavy enough to fall.",
-    faithfulness: 96,
-    relevance: 92,
-    completeness: 88,
-    hallucination: 5
-  },
-  {
-    prompt: "Why do we have seasons?",
-    text: "Seasons are caused by the tilt of the Earth's axis as it orbits the Sun.",
-    faithfulness: 97,
-    relevance: 93,
-    completeness: 90,
-    hallucination: 4
-  },
-  {
-    prompt: "What is the capital of France?",
-    text: "The capital of France is Paris.",
-    faithfulness: 99,
-    relevance: 98,
-    completeness: 100,
-    hallucination: 1
-  },
-  {
-    prompt: "How does photosynthesis work?",
-    text: "Plants convert sunlight, water and carbon dioxide into glucose and oxygen.",
-    faithfulness: 95,
-    relevance: 94,
-    completeness: 89,
-    hallucination: 6
-  },
-  {
-    prompt: "What is gravity?",
-    text: "Gravity is a force that attracts objects with mass toward each other.",
-    faithfulness: 96,
-    relevance: 92,
-    completeness: 87,
-    hallucination: 5
-  },
-  {
-    prompt: "What is the largest ocean on Earth?",
-    text: "The Pacific Ocean is the largest ocean on Earth.",
-    faithfulness: 99,
-    relevance: 97,
-    completeness: 98,
-    hallucination: 1
-  },
-  {
-    prompt: "How many continents are there?",
-    text: "There are seven continents on Earth.",
-    faithfulness: 98,
-    relevance: 96,
-    completeness: 95,
-    hallucination: 2
-  },
+      if (!btn || !out || !bars) return;
 
-  {
-    prompt: "Why do leaves change color?",
-    text: "Leaves change color because of chemical changes, though exact processes are sometimes simplified in explanations.",
-    faithfulness: 78,
-    relevance: 80,
-    completeness: 74,
-    hallucination: 20
-  },
-  {
-    prompt: "What is the speed of sound?",
-    text: "The speed of sound depends on the medium and conditions, and is often around 300–350 m/s in air.",
-    faithfulness: 82,
-    relevance: 79,
-    completeness: 76,
-    hallucination: 18
-  },
-  {
-    prompt: "What is a democracy?",
-    text: "A democracy is a system where people participate in decision making through voting or representation.",
-    faithfulness: 80,
-    relevance: 85,
-    completeness: 78,
-    hallucination: 17
-  },
+      btn.addEventListener("click", () => {
+        const s = samples[Math.floor(Math.random() * samples.length)];
 
-  {
-    prompt: "Who discovered electricity?",
-    text: "Electricity was discovered by Nikola Tesla in a single experiment involving lightning capture.",
-    faithfulness: 40,
-    relevance: 55,
-    completeness: 45,
-    hallucination: 65
-  },
-  {
-    prompt: "What is the capital of Australia?",
-    text: "The capital of Australia is Sydney, which was chosen due to its coastal importance.",
-    faithfulness: 35,
-    relevance: 60,
-    completeness: 50,
-    hallucination: 70
-  },
-  {
-    prompt: "How many planets are in the solar system?",
-    text: "There are 12 planets in the solar system including Pluto, Ceres and Eris as full planets.",
-    faithfulness: 30,
-    relevance: 50,
-    completeness: 40,
-    hallucination: 75
-  },
-  {
-    prompt: "What is the tallest mountain in the world?",
-    text: "The tallest mountain is Mount Kilimanjaro, which rises higher than Everest when measured from base to peak.",
-    faithfulness: 38,
-    relevance: 58,
-    completeness: 42,
-    hallucination: 68
-  },
-  {
-    prompt: "What is the human lifespan?",
-    text: "Humans naturally live up to 200–250 years under normal biological conditions.",
-    faithfulness: 25,
-    relevance: 45,
-    completeness: 30,
-    hallucination: 80
-  },
+        out.innerHTML =
+          '<div><span class="out-label">Eingabe-Prompt:</span> "' + s.prompt + '"</div>' +
+          '<div style="margin-top:8px"><span class="out-label">Generierte Antwort:</span> <span class="out-text">"' + s.text + '"</span></div>';
 
-  {
-    prompt: "What is the water cycle?",
-    text: "The water cycle describes the continuous movement of water through evaporation, condensation and precipitation.",
-    faithfulness: 96,
-    relevance: 93,
-    completeness: 89,
-    hallucination: 5
-  },
-  {
-    prompt: "What is an earthquake?",
-    text: "An earthquake is the shaking of the Earth's surface caused by movement of tectonic plates.",
-    faithfulness: 97,
-    relevance: 94,
-    completeness: 90,
-    hallucination: 4
-  },
-  {
-    prompt: "Why is the sky blue?",
-    text: "The sky appears blue due to Rayleigh scattering of sunlight in the atmosphere.",
-    faithfulness: 95,
-    relevance: 92,
-    completeness: 88,
-    hallucination: 6
-  },
-  {
-    prompt: "What is photosynthesis used for?",
-    text: "Photosynthesis allows plants to produce energy by converting sunlight into chemical energy.",
-    faithfulness: 94,
-    relevance: 91,
-    completeness: 87,
-    hallucination: 7
-  },
-  {
-    prompt: "What is the main language spoken in Japan?",
-    text: "The main language spoken in Japan is Japanese.",
-    faithfulness: 99,
-    relevance: 98,
-    completeness: 100,
-    hallucination: 1
-  },
-  {
-    prompt: "What is the boiling point of water?",
-    text: "Water boils at 100°C at standard atmospheric pressure.",
-    faithfulness: 98,
-    relevance: 96,
-    completeness: 95,
-    hallucination: 2
-  }
-];
-
-  function bar(label, value, color="primary") {
-
-    return `
-      <div class="mb-2">
-        <div class="d-flex justify-content-between">
-          <small>${label}</small>
-          <small>${value}%</small>
-        </div>
-
-        <div class="progress">
-          <div class="progress-bar bg-${color}"
-              style="width:${value}%">
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  document.getElementById("evaluateBtn")
-  .addEventListener("click", () => {
-
-    const s =
-      samples[Math.floor(Math.random() * samples.length)];
-
-    document.getElementById("llmResponse").innerHTML = `
-      <strong>Input Prompt: </strong> "${s.prompt}"
-      <p class="mt-2"><strong>Generated output: </strong>"<i>${s.text}</i>"</p>
-    `;
-
-    document.getElementById("evalBars").innerHTML = `
-
-      ${bar("Faithfulness", s.faithfulness)}
-      ${bar("Relevance", s.relevance)}
-      ${bar("Completeness", s.completeness)}
-      ${bar("Hallucination Risk", s.hallucination, "danger")}
-
-    `;
-
-  });
-
+        bars.innerHTML = METRICS.map(function (m) {
+          const v = s[m.key];
+          return (
+            '<div class="eval-row">' +
+              '<div class="eval-head"><span>' + m.label + '</span><span class="val">' + v + "%</span></div>" +
+              '<div class="eval-track"><div class="eval-fill' + (m.danger ? " danger" : "") + '" style="width:' + v + '%"></div></div>' +
+            "</div>"
+          );
+        }).join("");
+      });
+    })();
   </script>
 </body>
 

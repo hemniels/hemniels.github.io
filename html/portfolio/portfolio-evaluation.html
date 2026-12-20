@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Evaluation Suite für Zeitreihenmodelle | Niels Hempelmann</title>
+  <meta name="description" content="Python-native Evaluation Suite für Prognosemodelle: Rolling-Origin-Backtesting, Metriken nach MASE und sMAPE, Diebold-Mariano-Signifikanztests und automatisierte Report-Ausgabe – Projekt von Niels Hempelmann, Münster.">
+  <meta name="author" content="Niels Hempelmann">
+  <meta name="theme-color" content="#fbf8f2">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:url" content="https://hemniels.github.io/html/portfolio/portfolio-evaluation.html">
+  <meta property="og:title" content="Evaluation Suite für Zeitreihenmodelle">
+  <meta property="og:description" content="Python-native Evaluation Suites: Rolling-Origin-Backtesting, Metriken, Signifikanztests und Report-Ausgabe im Terminal – mit Beispiel-Report.">
+  <meta property="og:image" content="https://hemniels.github.io/assets/img/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="canonical" href="https://hemniels.github.io/html/portfolio/portfolio-evaluation.html">
+
+  <link href="../../assets/img/favicon.png" rel="icon">
+  <link href="../../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link rel="preload" href="../../assets/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/Inter-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/JetBrainsMono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="../../assets/css/main.css" rel="stylesheet">
+</head>
+
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="header">
+    <div class="container header-inner">
+      <a href="../../index.html#hero" class="logo" aria-label="hemniels – zur Startseite">hemniels<span class="dot">.</span></a>
+
+      <nav id="navmenu" class="navmenu" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="../../index.html#hero">Start</a></li>
+          <li><a href="../../index.html#ueber-mich">Über mich</a></li>
+          <li class="dropdown">
+            <a href="../../index.html#projekte"><span>Projekte</span> <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
+            <ul>
+              <li><a href="portfolio-dl.html">Deep Learning Library</a></li>
+              <li><a href="portfolio-llm.html">LLM Evaluation</a></li>
+              <li><a href="portfolio-evaluation.html">Evaluation Suite</a></li>
+<li><a href="portfolio-ba-thesis.html">BA-Thesis – Sturzgefährdung</a></li>
+              <li><a href="portfolio-netzwerk.html">Netzwerktechnik – Atruvia</a></li>
+              <li><a href="portfolio-fullstack.html">Fullstack-Entwicklung</a></li>
+            </ul>
+          </li>
+          <li><a href="../../index.html#faq">FAQ</a></li>
+          <li><a href="../../index.html#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="navmenu" aria-label="Menü öffnen oder schließen">
+        <span></span><span></span><span></span>
+      </button>
+
+      <a class="btn btn-primary btn-header" href="../../index.html#kontakt">Kontakt aufnehmen</a>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <!-- ======= Seitenkopf ======= -->
+    <div class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Brotkrumen-Navigation">
+          <a href="../../index.html#hero">Start</a> / <a href="../../index.html#projekte">Projekte</a> / Evaluation Suite
+        </nav>
+        <h1>Evaluation Suite für Zeitreihenmodelle</h1>
+        <p class="lead">
+          Python-native Evaluation Suites für Prognosemodelle: Rolling-Origin-Backtesting,
+          etablierte Metriken, Signifikanztests und automatisierte Report-Ausgabe –
+          statt einem einzelnen Train/Test-Split.
+        </p>
+      </div>
+    </div>
+
+    <!-- ======= Detail ======= -->
+    <div class="container detail-grid">
+      <aside class="detail-aside">
+        <div class="aside-card">
+          <h4>Weitere Projekte</h4>
+          <ul>
+            <li><a href="portfolio-dl.html">Deep Learning Library</a></li>
+            <li><a href="portfolio-llm.html">LLM Evaluation</a></li>
+            <li><a href="portfolio-evaluation.html" class="active">Evaluation Suite</a></li>
+<li><a href="portfolio-ba-thesis.html">BA-Thesis – Sturzgefährdung</a></li>
+            <li><a href="portfolio-netzwerk.html">Netzwerktechnik – Atruvia</a></li>
+            <li><a href="portfolio-fullstack.html">Fullstack-Entwicklung</a></li>
+          </ul>
+        </div>
+        <div class="aside-card">
+          <h4>Interesse?</h4>
+          <p style="font-size:.88rem;margin:4px 10px 14px">
+            Sie wollen Ihre Prognosemodelle belastbar vergleichen? Lassen Sie uns über eine Evaluation sprechen.
+          </p>
+          <a href="mailto:hempelmann.niels@gmail.com" class="btn btn-primary btn-sm" style="margin:0 10px 10px">E-Mail schreiben</a>
+        </div>
+      </aside>
+
+      <div class="detail-content">
+        <div class="content-card">
+          <h2>Warum eine Evaluation Suite?</h2>
+          <p>
+            Ein Prognosemodell ist genau so gut wie seine Evaluation. Ein einzelner
+            Train/Test-Split sagt nichts darüber aus, wie ein Modell auf verschiedene
+            Datenabschnitte reagiert, ob es eine Baseline wirklich schlägt oder wie stabil
+            die Güte über die Zeit ist. Genau hier setzt die Suite an: Sie führt Backtesting,
+            Metriken und Signifikanztests als wiederholbare, automatisierte Läufe aus –
+            in CI, lokal oder per Scheduler.
+          </p>
+          <p>
+            Die Suiten sind komplett in Python entwickelt: konfigurierbar über YAML,
+            ausführbar über CLI und Python-API, integrierbar in pytest. Ergebnisse landen
+            im Terminal, als JSON für Weiterverarbeitung und als Markdown-Report für
+            Reviews. Feste Seeds und versionierte Split-Definitionen machen jeden Lauf
+            reproduzierbar.
+          </p>
+
+          <div class="feature-grid">
+            <div class="feature-item">
+              <h4>Rolling-Origin-Backtesting</h4>
+              <p>Walk-forward-Validierung mit konfigurierbaren Ursprüngen, Fenstergrößen und Stride – inklusive optionaler Expanding-Window-Variante.</p>
+            </div>
+            <div class="feature-item">
+              <h4>Metriken</h4>
+              <p>MAE, RMSE, MASE und sMAPE – jeweils gegen die saisonale Naiv-Prognose als Referenz, damit Werte über Datensätze vergleichbar bleiben.</p>
+            </div>
+            <div class="feature-item">
+              <h4>Signifikanztests</h4>
+              <p>Diebold-Mariano-Tests gegen die Baseline, damit „besser" nicht Zufall ist. Multiplen-Testing-Korrektur bei mehreren Modellen.</p>
+            </div>
+            <div class="feature-item">
+              <h4>CLI &amp; Python-API</h4>
+              <p><code>eval-suite run --config backtest.yaml</code> im Terminal oder als Bibliothek: <code>from eval_suite import Backtest</code>.</p>
+            </div>
+            <div class="feature-item">
+              <h4>pytest-Integration</h4>
+              <p>Evaluationen als Tests ausdrücken: „Modell schlägt Baseline mit MASE &lt; 1" wird zum regressionsgesicherten Test in der CI-Pipeline.</p>
+            </div>
+            <div class="feature-item">
+              <h4>Report-Ausgabe</h4>
+              <p>Terminal-Zusammenfassung, report.json für Dashboards und report.md für Pull-Request-Reviews – aus einem Lauf.</p>
+            </div>
+            <div class="feature-item">
+              <h4>Reproduzierbarkeit</h4>
+              <p>Feste Seeds, versionierte Splits via YAML und protokollierte Umgebungsdaten – jeder Report ist nachvollziehbar erneut erzeugbar.</p>
+            </div>
+            <div class="feature-item">
+              <h4>Modellvergleich</h4>
+              <p>Mehrere Modelle in einem Lauf: Baseline, LSTM, Transformer, Ensemble – mit gemeinsamen Folds für faire Paarvergleiche.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-card">
+          <h3>Beispiel-Report: Suite-Lauf im Terminal</h3>
+          <p>
+            So sieht ein typischer Lauf aus: Laden, Backtesting über acht Folds,
+            Signifikanztest gegen die Baseline und Report-Ausgabe.
+          </p>
+
+          <div class="terminal" aria-label="Beispiel-Report eines Suite-Laufs">
+            <div class="terminal-head">
+              <span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>
+              <span class="ttitle">eval-suite — backtest.yaml</span>
+            </div>
+            <div class="terminal-body" id="suiteTerminal" style="min-height:330px">
+<span class="t-prompt">$</span> <span class="t-cmd">eval-suite run --config backtest.yaml</span>
+
+[1/4] Datensatz laden ............ ok (14.400 Punkte · 5-min-Raster)
+[2/4] Baseline: saisonale Naiv-Prognose · MASE-Referenz gesetzt
+[3/4] Rolling-Origin-Backtesting (8 Folds)
+
+  fold 1/8  MAE 0.31  RMSE 0.42  MASE 0.87  sMAPE 6.1%   <span class="t-ok">✓</span>
+  fold 2/8  MAE 0.29  RMSE 0.40  MASE 0.81  sMAPE 5.7%   <span class="t-ok">✓</span>
+  fold 3/8  MAE 0.33  RMSE 0.45  MASE 0.92  sMAPE 6.4%   <span class="t-ok">✓</span>
+  fold 4/8  MAE 0.30  RMSE 0.41  MASE 0.84  sMAPE 5.9%   <span class="t-ok">✓</span>
+  fold 5/8  MAE 0.34  RMSE 0.47  MASE 0.96  sMAPE 6.8%   <span class="t-ok">✓</span>
+  fold 6/8  MAE 0.31  RMSE 0.43  MASE 0.88  sMAPE 6.2%   <span class="t-ok">✓</span>
+  fold 7/8  MAE 0.35  RMSE 0.49  MASE 1.01  sMAPE 7.0%   <span class="t-ok">✓</span>
+  fold 8/8  MAE 0.32  RMSE 0.44  MASE 0.90  sMAPE 6.3%   <span class="t-ok">✓</span>
+
+[4/4] Diebold-Mariano vs. Baseline ... <span class="t-ok">p = 0.003</span>
+<span class="t-ok">✓ 8/8 Folds bestanden</span> · Modell schlägt Baseline signifikant
+→ report.json · report.md geschrieben · Dauer 2.1 s
+<span class="t-dim"># Beispiel-Report mit simulierten Werten zur Illustration</span>            </div>
+          </div>
+
+          <div class="demo-controls" style="margin-top:16px">
+            <button class="btn btn-outline btn-sm" id="suiteReplay" type="button">Suite erneut ausführen</button>
+          </div>
+        </div>
+
+        <div class="demo-card">
+          <h3>Visualisierung: Rolling-Origin-Backtesting</h3>
+          <p>
+            Das Kernverfahren der Suite: Das Trainingsfenster wandert über die Zeit,
+            jedes Fold wird auf dem darauffolgenden Abschnitt getestet. So entsteht aus
+            einem Datensatz eine ganze Verteilung von Gütemaßen statt einer einzelnen Zahl.
+          </p>
+
+          <div class="demo-controls">
+            <div class="slider-box">
+              <label class="slider-label" for="foldSlider">
+                <span>Anzahl der Folds (Ursprünge)</span>
+                <span><strong id="foldValue">5</strong> Folds</span>
+              </label>
+              <input type="range" id="foldSlider" min="3" max="8" step="1" value="5" aria-label="Anzahl der Backtesting-Folds einstellen">
+            </div>
+          </div>
+
+          <div class="ts-canvas-wrap" id="backtestWrap">
+            <svg id="backtestSvg" viewBox="0 0 800 300" width="100%" style="display:block" role="img" aria-label="Rolling-Origin-Backtesting-Schema mit gleitenden Trainings- und Testfenstern"></svg>
+          </div>
+          <div class="chart-legend">
+            <span><span class="legend-swatch" style="background:rgba(62,110,142,0.16);border:1px solid rgba(62,110,142,0.4)"></span>Trainingsfenster</span>
+            <span><span class="legend-swatch" style="background:rgba(62,110,142,0.5);border:1px solid rgba(62,110,142,0.7)"></span>Testfenster (Prognosehorizont)</span>
+            <span><span class="legend-dot" style="background:#b34a25"></span>Ursprung (Origin)</span>
+          </div>
+          <p class="demo-note">
+            Mit jedem zusätzlichen Fold wird die Schätzung der Modellgüte robuster –
+            die Suite berichtet Mittelwert und Streuung über alle Folds.
+          </p>
+        </div>
+
+        <div class="demo-card">
+          <h3>Modellvergleich (Beispiel-Report)</h3>
+          <p>
+            Vier Modelle, gemeinsame Folds, eine Metrik-Auswahl. Niedrigere Werte sind
+            besser; MASE normalisiert gegen die saisonale Naiv-Prognose – Werte unter 1.0
+            bedeuten „schlägt die Baseline".
+          </p>
+
+          <div class="demo-controls" id="metricToggle" role="group" aria-label="Metrik für den Vergleich wählen">
+            <button class="btn btn-outline btn-sm is-active" type="button" data-metric="MASE" aria-pressed="true">MASE</button>
+            <button class="btn btn-outline btn-sm" type="button" data-metric="MAE" aria-pressed="false">MAE</button>
+            <button class="btn btn-outline btn-sm" type="button" data-metric="RMSE" aria-pressed="false">RMSE</button>
+            <button class="btn btn-outline btn-sm" type="button" data-metric="sMAPE" aria-pressed="false">sMAPE</button>
+          </div>
+
+          <div class="ts-canvas-wrap" id="metricsWrap">
+            <svg id="metricsSvg" viewBox="0 0 800 190" width="100%" style="display:block" role="img" aria-label="Balkenvergleich der Modelle je Metrik"></svg>
+          </div>
+
+          <table class="metrics-table">
+            <thead>
+              <tr><th>Modell</th><th>MAE</th><th>RMSE</th><th>MASE</th><th>sMAPE</th><th>DM-Test p</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Saisonale Naiv-Prognose (Baseline)</td><td class="num">0.44</td><td class="num">0.58</td><td class="num">1.24</td><td class="num">8.9 %</td><td class="num">–</td></tr>
+              <tr><td>LSTM</td><td class="num">0.33</td><td class="num">0.45</td><td class="num">0.93</td><td class="num">6.6 %</td><td class="num">0.011</td></tr>
+              <tr><td>Transformer</td><td class="num">0.31</td><td class="num">0.42</td><td class="num">0.87</td><td class="num">6.1 %</td><td class="num">0.003</td></tr>
+              <tr><td>Ensemble (LSTM + Transformer)</td><td class="num"><span class="best">0.30</span></td><td class="num"><span class="best">0.41</span></td><td class="num"><span class="best">0.84</span></td><td class="num"><span class="best">5.8 %</span></td><td class="num">0.002</td></tr>
+            </tbody>
+          </table>
+
+          <p class="demo-note">
+            Hinweis: Simulierte Beispielwerte zur Illustration der Report-Logik –
+            keine Messung eines realen Datensatzes. Die Suite selbst ist Python-nativ
+            und erzeugt solche Reports automatisiert.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ======= Footer ======= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="../../index.html#hero" class="logo">hemniels<span class="dot">.</span></a>
+          <p style="margin-top:14px">
+            Deep Learning &amp; Fullstack-Entwicklung aus Münster.
+            Transformer-Modelle für Zeitreihen, Evaluations-Suiten für LLMs und KI-Infrastruktur
+            mit Blick auf EU AI Act und DSGVO.
+          </p>
+          <div class="footer-social">
+            <a href="https://github.com/hemniels" target="_blank" rel="noopener" aria-label="GitHub-Profil von Niels Hempelmann">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.95.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.2.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </a>
+            <a href="mailto:hempelmann.niels@gmail.com" aria-label="E-Mail an Niels Hempelmann schreiben">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="../../index.html#hero">Start</a></li>
+            <li><a href="../../index.html#ueber-mich">Über mich</a></li>
+            <li><a href="../../index.html#projekte">Projekte</a></li>
+            <li><a href="../../index.html#faq">FAQ</a></li>
+            <li><a href="../../index.html#kontakt">Kontakt</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Projekte</h4>
+          <ul class="footer-links">
+            <li><a href="portfolio-llm.html">LLM Evaluation</a></li>
+            <li><a href="portfolio-dl.html">Deep Learning Library</a></li>
+            <li><a href="portfolio-evaluation.html">Evaluation Suite</a></li>
+<li><a href="portfolio-ba-thesis.html">BA-Thesis – Sturzgefährdung</a></li>
+            <li><a href="portfolio-netzwerk.html">Netzwerktechnik – Atruvia</a></li>
+            <li><a href="portfolio-fullstack.html">Fullstack-Entwicklung</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Rechtliches</h4>
+          <ul class="footer-links">
+            <li><a href="../../impressum.html">Impressum</a></li>
+            <li><a href="../../datenschutz.html">Datenschutz</a></li>
+          </ul>
+          <p style="margin-top:16px;font-size:.85rem">
+            Diese Seite läuft ohne Tracking, ohne Cookies und ohne externe Dienste.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Niels Hempelmann. Alle Rechte vorbehalten.</span>
+        <span>Eigenes Design – umgesetzt ohne Framework.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#inhalt" id="scroll-top" class="scroll-top" aria-label="Nach oben scrollen">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </a>
+
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/portfolio-eval.js"></script>
+</body>
+
+</html>

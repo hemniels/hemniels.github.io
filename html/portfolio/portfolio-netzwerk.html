@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Zeitreihentransformer in der Netzwerktechnik | Niels Hempelmann</title>
+  <meta name="description" content="Zeitreihentransformer im Dauerbetrieb: Anomalieerkennung über Netzwerkdaten – zwei Jahre Einsatz bei der Atruvia AG mit der Zeitreihen-Bibliothek von Niels Hempelmann. Mit statischer 24-h-Visualisierung von Metriken und Scores.">
+  <meta name="author" content="Niels Hempelmann">
+  <meta name="theme-color" content="#fbf8f2">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:url" content="https://hemniels.github.io/html/portfolio/portfolio-netzwerk.html">
+  <meta property="og:title" content="Zeitreihentransformer in der Netzwerktechnik">
+  <meta property="og:description" content="Anomalieerkennung über Netzwerkdaten : Transformer-Forecast, robuster Anomalie-Score, Ereignisbewertung – zwei Jahre Einsatz bei der Atruvia AG.">
+  <meta property="og:image" content="https://hemniels.github.io/assets/img/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="canonical" href="https://hemniels.github.io/html/portfolio/portfolio-netzwerk.html">
+
+  <link href="../../assets/img/favicon.png" rel="icon">
+  <link href="../../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link rel="preload" href="../../assets/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/Inter-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/JetBrainsMono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="../../assets/css/main.css" rel="stylesheet">
+</head>
+
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="header">
+    <div class="container header-inner">
+      <a href="../../index.html#hero" class="logo" aria-label="hemniels – zur Startseite">hemniels<span class="dot">.</span></a>
+
+      <nav id="navmenu" class="navmenu" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="../../index.html#hero">Start</a></li>
+          <li><a href="../../index.html#ueber-mich">Über mich</a></li>
+          <li class="dropdown">
+            <a href="../../index.html#projekte"><span>Projekte</span> <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
+            <ul>
+              <li><a href="portfolio-dl.html">Deep Learning Library</a></li>
+              <li><a href="portfolio-llm.html">LLM Evaluation</a></li>
+              <li><a href="portfolio-evaluation.html">Evaluation Suite</a></li>
+              <li><a href="portfolio-ba-thesis.html">BA-Thesis – Sturzgefährdung</a></li>
+              <li><a href="portfolio-netzwerk.html" class="active">Netzwerktechnik – Atruvia</a></li>
+              <li><a href="portfolio-fullstack.html">Fullstack-Entwicklung</a></li>
+            </ul>
+          </li>
+          <li><a href="../../index.html#faq">FAQ</a></li>
+          <li><a href="../../index.html#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="navmenu" aria-label="Menü öffnen oder schließen">
+        <span></span><span></span><span></span>
+      </button>
+
+      <a class="btn btn-primary btn-header" href="../../index.html#kontakt">Kontakt aufnehmen</a>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <!-- ======= Seitenkopf ======= -->
+    <div class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Brotkrumen-Navigation">
+          <a href="../../index.html#hero">Start</a> / <a href="../../index.html#projekte">Projekte</a> / Netzwerktechnik
+        </nav>
+        <h1>Zeitreihentransformer in der Netzwerktechnik</h1>
+        <p class="lead">
+          Vom Forschungsprojekt: Zwei Jahre habe ich bei der Atruvia AG
+          Anomalieerkennung über Netzwerkdaten mit meiner eigenen Zeitreihen-Software betrieben.
+          Diese Seite zeigt, wie das Verfahren vom Messwert zum Alarm arbeitet – mit einer
+          24-h-Visualisierung, deren Daten fix auf der Seite liegen.
+        </p>
+      </div>
+    </div>
+
+    <!-- ======= Detail ======= -->
+    <div class="container detail-grid">
+      <aside class="detail-aside">
+        <div class="aside-card">
+          <h4>Weitere Projekte</h4>
+          <ul>
+            <li><a href="portfolio-dl.html">Deep Learning Library</a></li>
+            <li><a href="portfolio-llm.html">LLM Evaluation</a></li>
+            <li><a href="portfolio-evaluation.html">Evaluation Suite</a></li>
+            <li><a href="portfolio-ba-thesis.html">BA-Thesis – Sturzgefährdung</a></li>
+            <li><a href="portfolio-netzwerk.html" class="active">Netzwerktechnik – Atruvia</a></li>
+            <li><a href="portfolio-fullstack.html">Fullstack-Entwicklung</a></li>
+          </ul>
+        </div>
+        <div class="aside-card">
+          <h4>Interesse?</h4>
+          <p style="font-size:.88rem;margin:4px 10px 14px">
+            Sie überwachen Systeme oder Netzwerke und wollen Auffälligkeiten automatisch bewerten?
+            Lassen Sie uns über eine Lösung sprechen.
+          </p>
+          <a href="mailto:hempelmann.niels@gmail.com" class="btn btn-primary btn-sm" style="margin:0 10px 10px">E-Mail schreiben</a>
+        </div>
+      </aside>
+
+      <div class="detail-content">
+        <div class="content-card">
+          <h2>Einsatzkontext: Anomalieerkennung über Netzwerkdaten</h2>
+          <p>
+            Die <a href="https://www.atruvia.de/" target="_blank" rel="noopener">Atruvia AG</a> ist der
+            zentrale IT-Dienstleister der Genossenschaftlichen FinanzGruppe: Sie betreibt unter
+            anderem Kernbankensysteme und Rechenzentren für die Volksbanken und Raiffeisenbanken
+            in Deutschland, mit Standorten unter anderem in Karlsruhe und Münster. Über zwei Jahre
+            habe ich dort mit meiner Software Anomalieerkennung über Netzwerkdaten betrieben:
+            Metrik-Zeitreihen der Netzinfrastruktur – Transportvolumen, Verbindungen (Flows),
+            Pakete – werden fortlaufend bewertet, Abweichungen vom erwarteten Verlauf werden zu
+            Scores und Ereignissen verdichtet.
+          </p>
+          <p>
+            Netzwerkdaten sind der Prototyp einer Saisonzeitreihe: deutliche Tag-Nacht-Struktur,
+            Lastspitzen zu Geschäftszeiten, ruhige Nächte, dazu Wochenrhythmus. Feste Schwellen
+            versagen genau deshalb – ein Wert, der mittags unauffällig ist, kann nachts ein
+            starker Ausreißer sein. Der Ansatz der Bibliothek dreht das Prinzip um: Statt
+            Grenzwertlisten zu pflegen, prognostiziert ein Transformer den erwarteten Verlauf
+            aus dem Kontextfenster. Der normierte Prognosefehler – robust skaliert gegen Median
+            und MAD der Validierungsfehler – wird zum Score; überschreitet er die konfigurierte
+            Schwelle, entsteht ein Ereignis.
+          </p>
+          <p>
+            Zwei Jahre der Datenanalyse zeigen, was ein solches System aushalten muss: sich
+            verschiebende Lastmuster, Wartungsfenster, geplante Peaks und seltene echte
+            Anomalien. Entscheidend ist Erklärbarkeit – jedes Ereignis lässt sich über
+            Kontextfenster, erwarteten Verlauf und Score-Kurve begründen. Genau das macht
+            Forecast-basierte Anomalieerkennung für regulierte Umgebungen interessant. Die
+            Technik dahinter ist die eigene PyTorch-Bibliothek (Aufbau auf der
+            <a href="portfolio-dl.html">Deep-Learning-Library-Seite</a>), die systematische
+            Bewertung neuer Modellversionen läuft über die <a href="portfolio-evaluation.html">Evaluation
+            Suite</a>.
+          </p>
+
+          <ul>
+            <li>
+              <span class="check-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>Anomalie-Scores aus dem normierten Prognosefehler – ohne gepflegte Grenzwertlisten je Tageszeit</span>
+            </li>
+            <li>
+              <span class="check-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>Fourier-Zeit-Features für Tages- und Wochensaison, auch wenn die Periode länger ist als das Kontextfenster</span>
+            </li>
+            <li>
+              <span class="check-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span>Über zwei Jahre Analyse über Netzwerkdaten (Atruvia AG) – jedes Ereignis begründbar über Forecast und Score</span>
+            </li>
+          </ul>
+
+          <div class="feature-grid">
+            <div class="feature-item">
+              <h4>Metriken</h4>
+              <p>Volumen, Verbindungen (Flows) und Pakete als 5-Minuten-Zeitreihen – mehrere Kanäle parallel, weil sich Ereignisse je nach Kanal unterschiedlich zeigen.</p>
+            </div>
+            <div class="feature-item">
+              <h4>Erwartung</h4>
+              <p>Transformer-Forecast aus dem Kontextfenster: der für jeden Zeitpunkt erwartete Metrikwert samt Unsicherheit – inklusive Tages- und Wochensaison.</p>
+            </div>
+            <div class="feature-item">
+              <h4>Score</h4>
+              <p>Abweichung zwischen Ist und Erwartung, robust normiert (Median/MAD). Die Schwelle ist in Sigma konfigurierbar statt per absolutem Grenzwert.</p>
+            </div>
+            <div class="feature-item">
+              <h4>Ereignis</h4>
+              <p>Zusammenhängende Punkte über der Schwelle werden zu einem Ereignis zusammengefasst – mit Kontextfenster, Score-Kurve und Verlauf als Begründung.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h2>Vom Messwert zum Alarm</h2>
+          <p>
+            Die Pipeline in fünf Schritten – jeder Schritt lässt sich einzeln prüfen und
+            begründen, was im Betrieb den Unterschied macht zwischen „irgendwas ist komisch"
+            und einer belastbaren Meldung.
+          </p>
+
+          <div class="ts-canvas-wrap">
+            <svg viewBox="0 0 820 150" width="100%" style="display:block" role="img" aria-label="Pipeline: Metrik-Zeitreihe, Kontextfenster, Transformer-Forecast, Score, Ereignis">
+              <defs>
+                <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 8 5 L 0 9 z" fill="#8f8574"></path>
+                </marker>
+              </defs>
+              <!-- Boxen -->
+              <g font-family="'JetBrains Mono', monospace">
+                <rect x="16" y="38" width="140" height="60" rx="7" fill="#ffffff" stroke="#d6cbb8"></rect>
+                <text x="86" y="63" text-anchor="middle" fill="#4a4237" font-size="11">Metrik-Zeitreihe</text>
+                <text x="86" y="80" text-anchor="middle" fill="#8f8574" font-size="9">Volumen · Flows · Pakete</text>
+
+                <rect x="180" y="38" width="140" height="60" rx="7" fill="#ffffff" stroke="#d6cbb8"></rect>
+                <text x="250" y="63" text-anchor="middle" fill="#4a4237" font-size="11">Kontextfenster</text>
+                <text x="250" y="80" text-anchor="middle" fill="#8f8574" font-size="9">letzte N Stunden</text>
+
+                <rect x="344" y="38" width="140" height="60" rx="7" fill="rgba(179,74,37,0.08)" stroke="#b34a25"></rect>
+                <text x="414" y="63" text-anchor="middle" fill="#b34a25" font-size="11">Transformer-Forecast</text>
+                <text x="414" y="80" text-anchor="middle" fill="#8f8574" font-size="9">erwarteter Verlauf</text>
+
+                <rect x="508" y="38" width="140" height="60" rx="7" fill="#ffffff" stroke="#d6cbb8"></rect>
+                <text x="578" y="63" text-anchor="middle" fill="#4a4237" font-size="11">Score</text>
+                <text x="578" y="80" text-anchor="middle" fill="#8f8574" font-size="9">robust normiert (MAD)</text>
+
+                <rect x="672" y="38" width="132" height="60" rx="7" fill="rgba(192,69,58,0.08)" stroke="#c0453a"></rect>
+                <text x="738" y="63" text-anchor="middle" fill="#c0453a" font-size="11">Ereignis / Alarm</text>
+                <text x="738" y="80" text-anchor="middle" fill="#8f8574" font-size="9">Score ≥ Schwelle</text>
+
+                <!-- Pfeile -->
+                <line x1="156" y1="68" x2="176" y2="68" stroke="#8f8574" stroke-width="1.6" marker-end="url(#arr)"></line>
+                <line x1="320" y1="68" x2="340" y2="68" stroke="#8f8574" stroke-width="1.6" marker-end="url(#arr)"></line>
+                <line x1="484" y1="68" x2="504" y2="68" stroke="#8f8574" stroke-width="1.6" marker-end="url(#arr)"></line>
+                <line x1="648" y1="68" x2="668" y2="68" stroke="#c0453a" stroke-width="1.6" marker-end="url(#arr)"></line>
+
+                <!-- Rückkopplung -->
+                <path d="M 414 98 L 414 118 L 250 118 L 250 102" fill="none" stroke="#3e6e8e" stroke-width="1.2" stroke-dasharray="4 4"></path>
+                <text x="332" y="132" text-anchor="middle" fill="#3e6e8e" font-size="9">Fenster wandert mit (Rolling Forecast)</text>
+              </g>
+            </svg>
+          </div>
+
+          <p class="demo-note">
+            Das Kontextfenster wandert mit der Zeit: Das Modell prognostiziert kontinuierlich
+            den nächsten Abschnitt aus dem jeweils aktuellen Verlauf – dadurch bleibt die
+            Erwartung aktuell, auch wenn sich das Lastmuster über Wochen verschiebt.
+          </p>
+        </div>
+
+        <div class="demo-card">
+          <h3>Anomalieerkennung über Netzwerkdaten (24-h-Beispiel)</h3>
+          <p>
+            24 Stunden einer Netzwerkmetrik im 5-Minuten-Raster mit drei typischen
+            Ereignismustern: ein Port-Scan in der Nacht (1), ein ungewöhnlicher Datentransfer
+            (2) und eine Lastspitze zur Geschäftszeit (3). Unter dem Verlauf liegt die
+            Score-Kurve mit der konfigurierten Schwelle. Die Metriken sind umschaltbar –
+            nicht jedes Ereignis zeigt sich in jeder Metrik, genau das macht die Kombination
+            der Kanäle wertvoll.
+          </p>
+
+          <div class="demo-status">
+            <span class="status-pill">Statische Ansicht · Daten fix auf der Seite</span>
+            <div class="stat-row">
+              <span class="stat-chip">Score-Schwelle<strong>0.50</strong></span>
+              <span class="stat-chip">Raster<strong>5 min</strong></span>
+              <span class="stat-chip">Kanäle<strong>3</strong></span>
+            </div>
+          </div>
+
+          <div class="demo-controls">
+            <div class="demo-controls" id="metricToggle" role="group" aria-label="Netzwerkmetrik wählen">
+              <button class="btn btn-outline btn-sm is-active" type="button" data-metric="volumen" aria-pressed="true">Volumen</button>
+              <button class="btn btn-outline btn-sm" type="button" data-metric="flows" aria-pressed="false">Verbindungen</button>
+              <button class="btn btn-outline btn-sm" type="button" data-metric="pakete" aria-pressed="false">Pakete</button>
+            </div>
+            <button class="btn btn-outline btn-sm" id="toggleAnom" type="button" aria-pressed="true">Ereignisse ausblenden</button>
+          </div>
+
+          <div class="ts-canvas-wrap" id="netWrap">
+            <svg id="netSvg" viewBox="0 0 820 310" width="100%" style="display:block" role="img" aria-label="24-h-Netzwerkmetrik mit markierten Ereignisfenstern"></svg>
+          </div>
+          <div class="chart-legend">
+            <span><span class="legend-dot" style="background:#b34a25"></span>Metrik-Verlauf</span>
+            <span><span class="legend-swatch" style="background:rgba(192,69,58,0.12);border:1px solid rgba(192,69,58,0.75)"></span>Ereignisfenster</span>
+            <span><span class="legend-swatch" style="background:rgba(74,66,55,0.07);border:1px solid rgba(74,66,55,0.2)"></span>Nachtphase</span>
+          </div>
+
+          <ul class="seg-list" id="segList" aria-label="Markierte Ereignisse im aktuellen Chart"></ul>
+
+          <div class="ts-canvas-wrap" id="scoreWrap">
+            <svg id="scoreSvg" viewBox="0 0 820 150" width="100%" style="display:block" role="img" aria-label="Anomalie-Score-Kurve mit Schwelle"></svg>
+          </div>
+          <div class="chart-legend">
+            <span><span class="legend-dot" style="background:#c0453a"></span>Anomalie-Score</span>
+            <span><span class="legend-dot" style="background:transparent;border:1.5px dashed rgba(192,69,58,0.55)"></span>Schwelle (0.50)</span>
+          </div>
+
+          <p class="demo-note">
+            Hinweis: Illustrative Beispielreihe – deterministisch simuliert (Seed 42), keine
+            Betriebsdaten der Atruvia AG. Die Scoring-Logik entspricht der Bewertung der
+            Bibliothek: Prognosefehler gegen den erwarteten Verlauf, robust normiert über
+            Median/MAD der ereignisfreien Punkte, Schwellen in Sigma konfigurierbar. Die
+            Visualisierung läuft ohne Inferenz im Browser – alle Kurven liegen als fixe
+            Arrays (<code>ts-data.js</code>) auf der Seite.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ======= Footer ======= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="../../index.html#hero" class="logo">hemniels<span class="dot">.</span></a>
+          <p style="margin-top:14px">
+            Deep Learning &amp; Fullstack-Entwicklung aus Münster.
+            Transformer-Modelle für Zeitreihen, Evaluations-Suiten für LLMs und KI-Infrastruktur
+            mit Blick auf EU AI Act und DSGVO.
+          </p>
+          <div class="footer-social">
+            <a href="https://github.com/hemniels" target="_blank" rel="noopener" aria-label="GitHub-Profil von Niels Hempelmann">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.95.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.2.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </a>
+            <a href="mailto:hempelmann.niels@gmail.com" aria-label="E-Mail an Niels Hempelmann schreiben">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="../../index.html#hero">Start</a></li>
+            <li><a href="../../index.html#ueber-mich">Über mich</a></li>
+            <li><a href="../../index.html#projekte">Projekte</a></li>
+            <li><a href="../../index.html#faq">FAQ</a></li>
+            <li><a href="../../index.html#kontakt">Kontakt</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Projekte</h4>
+          <ul class="footer-links">
+            <li><a href="portfolio-dl.html">Deep Learning Library</a></li>
+            <li><a href="portfolio-llm.html">LLM Evaluation</a></li>
+            <li><a href="portfolio-evaluation.html">Evaluation Suite</a></li>
+            <li><a href="portfolio-ba-thesis.html">BA-Thesis – Sturzgefährdung</a></li>
+            <li><a href="portfolio-netzwerk.html">Netzwerktechnik – Atruvia</a></li>
+            <li><a href="portfolio-fullstack.html">Fullstack-Entwicklung</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Rechtliches</h4>
+          <ul class="footer-links">
+            <li><a href="../../impressum.html">Impressum</a></li>
+            <li><a href="../../datenschutz.html">Datenschutz</a></li>
+          </ul>
+          <p style="margin-top:16px;font-size:.85rem">
+            Diese Seite läuft ohne Tracking, ohne Cookies und ohne externe Dienste.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Niels Hempelmann. Alle Rechte vorbehalten.</span>
+        <span>Eigenes Design – umgesetzt ohne Framework.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#inhalt" id="scroll-top" class="scroll-top" aria-label="Nach oben scrollen">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </a>
+
+  <script src="../../assets/js/main.js"></script>
+  <script src="../../assets/js/ts-data.js"></script>
+  <script src="../../assets/js/portfolio-net.js"></script>
+</body>
+
+</html>

@@ -1,519 +1,582 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>hemniels - website</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+  <title>Niels Hempelmann – Deep Learning, Zeitreihen &amp; LLM-Evaluation | Münster</title>
+  <meta name="description" content="Portfolio von Niels Hempelmann (Münster): Transformer-Modelle für Zeitreihen-Forecasting und Anomalieerkennung, Python-Evaluation-Suiten für LLMs und Prognosemodelle, KI-Infrastruktur mit Blick auf EU AI Act und DSGVO.">
+  <meta name="author" content="Niels Hempelmann">
+  <meta name="theme-color" content="#fbf8f2">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:url" content="https://hemniels.github.io/">
+  <meta property="og:title" content="Niels Hempelmann – Deep Learning, Zeitreihen &amp; LLM-Evaluation">
+  <meta property="og:description" content="Transformer-Forecasting, Anomalieerkennung und Python-Evaluation-Suiten – KI-Entwicklung aus Münster mit Blick auf EU AI Act und DSGVO.">
+  <meta property="og:image" content="https://hemniels.github.io/assets/img/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="canonical" href="https://hemniels.github.io/">
 
   <!-- Favicons -->
   <link href="assets/img/favicon.png" rel="icon">
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Jost:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <!-- Fonts (self-hosted, preload für schnelleren Textaufbau) -->
+  <link rel="preload" href="assets/fonts/Inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Inter-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/JetBrainsMono-400.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Main CSS File -->
+  <!-- Styles -->
   <link href="assets/css/main.css" rel="stylesheet">
-
-  <!-- =======================================================
-  * Template Name: Arsha
-  * Template URL: https://bootstrapmade.com/arsha-free-bootstrap-html-template-corporate/
-  * Updated: Jun 29 2024 with Bootstrap v5.3.3
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
 </head>
 
-<body class="index-page">
+<body>
+  <a class="skip-link" href="#hero">Zum Inhalt springen</a>
 
-  <header id="header" class="header d-flex align-items-center fixed-top">
-    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+  <!-- ======= Header ======= -->
+  <header id="header" class="header">
+    <div class="container header-inner">
+      <a href="#hero" class="logo" aria-label="hemniels – zur Startseite">hemniels<span class="dot">.</span></a>
 
-      <a href="index.html#hero" class="logo d-flex align-items-center me-auto">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <!-- <img src="assets/img/logo.png" alt=""> -->
-        <h1 class="sitename">hemniels</h1>
-      </a>
-
-      <nav id="navmenu" class="navmenu">
+      <nav id="navmenu" class="navmenu" aria-label="Hauptnavigation">
         <ul>
-          <li><a href="#hero" class="active">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li class="dropdown"><a href="#services"><span>Services</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+          <li><a href="#hero" class="active">Start</a></li>
+          <li><a href="#ueber-mich">Über mich</a></li>
+          <li class="dropdown">
+            <a href="#projekte"><span>Projekte</span> <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
             <ul>
-              <li><a href="html/portfolio/portfolio-dl.html">DL Library</a></li>
               <li><a href="html/portfolio/portfolio-llm.html">LLM Evaluation</a></li>
-              <li><a href="html/portfolio/portfolio-infrastruktur.html">Beratung - Infrastruktur</a></li>
-              <li><a href="html/portfolio/portfolio-fullstack.html">Fullstack Entwicklung</a></li>
+              <li><a href="html/portfolio/portfolio-dl.html">Deep Learning Library</a></li>
+              <li><a href="html/portfolio/portfolio-evaluation.html">Evaluation Suite</a></li>
+<li><a href="html/portfolio/portfolio-ba-thesis.html">BA-Thesis – Sturzgefährdung</a></li>
+              <li><a href="html/portfolio/portfolio-netzwerk.html">Netzwerktechnik – Atruvia</a></li>
+              <li><a href="html/portfolio/portfolio-fullstack.html">Fullstack-Entwicklung</a></li>
             </ul>
           </li>
-          <li><a href="#team">Team</a></li>
-          <li><a href="#contact">Kontakt</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
         </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
-              
 
-      <a class="btn-getstarted" href="#about">Get Started</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="navmenu" aria-label="Menü öffnen oder schließen">
+        <span></span><span></span><span></span>
+      </button>
 
+      <a class="btn btn-primary btn-header" href="#kontakt">Kontakt aufnehmen</a>
     </div>
   </header>
 
-  <main class="main">
-
-    <!-- Hero Section -->
-    <section id="hero" class="hero section dark-background">
-
+  <main>
+    <!-- ======= Hero ======= -->
+    <section id="hero" class="hero">
       <div class="container">
-        <div class="row gy-4">
-          <div class="col-lg-6 order-2 order-lg-1 d-flex flex-column justify-content-center" data-aos="zoom-out">
-            <h1>Deep Learning & Fullstack Entwickler</h1>
-            <p>LLM Evaluation - Deep Learning Modelle</p>
-          </div>
-          <div class="col-lg-6 order-1 order-lg-2 hero-img" data-aos="zoom-out" data-aos-delay="200">
-            <img src="assets/img/hero-img.png" class="img-fluid animated" alt="">
-          </div>
-        </div>
-      </div>
-
-    </section><!-- /Hero Section -->
-
-    <!-- About Section -->
-    <section id="about" class="about section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Über meine Arbeit.</h2>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="100">
-            <p>
-              Softwareentwicklung aus dem Münsterland, für Deep Learning Modelle und LLM Evaluierung. Mit meiner Software ist es möglich Ihre Daten in individuelle KI Modelle zu transformieren, um so eine hohe Präzision und maßgeschneiderte Produkte auf datenbasierter Analyse zu schaffen. Mit meiner Erfahrung unterstütze ich Sie bei der Implementierung gem. EU Ai Act und DSGVO, sodass alles den höchsten Qualitätsstandards entspricht.
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Portfolio · Münster, NRW</span>
+            <h1>Deep-Learning-Modelle entwickeln – und <span class="accent-text">messbar</span> machen.</h1>
+            <p class="hero-sub">
+              Ich bin Niels Hempelmann – Softwareentwickler, Computerlinguist und KI-Forscher aus Münster.
+              Ich entwickle Transformer- und LSTM-Modelle für Zeitreihen, baue Evaluations-Suiten für
+              LLMs und Prognosemodelle und betreibe die Infrastruktur dahinter – mit Blick auf EU AI Act und DSGVO.
             </p>
-            <ul>
-              <li><i class="bi bi-check2-circle"></i> <span>Deep Learning Modelle für Daten Analyse.</span></li>
-              <li><i class="bi bi-check2-circle"></i> <span>EU AI Act und DGSVO konforme Entwicklung.</span></li>
-              <li><i class="bi bi-check2-circle"></i> <span>Agenten und LLM Evaluation für Ihr Unternehmen.</span></li>
-            </ul>
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-            <p>Sie haben Chatbots und Agenten in Ihrem Unternehmen, aber wissen noch nicht wie sie Ihren Workload optimiern können? Nehmen Sie unverbindlich Kontakt auf. </p>
-            <a href="#contact" class="read-more"><span>Kontakt Daten</span><i class="bi bi-arrow-right"></i></a>
-          </div>
-
-        </div>
-
-      </div>
-
-    </section><!-- /About Section -->
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills section">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row">
-
-          <div class="col-lg-6 d-flex align-items-center">
-            <img src="assets/img/skills.png" class="img-fluid" alt="">
-          </div>
-
-          <div class="col-lg-6 pt-4 pt-lg-0 content">
-
-            <h3>Programmierfähigkeiten</h3>
-            <p class="fst-italic">
-              Als Computerlinguist und AI Forscher evaluiere Ich LLMs und erstelle eigene Modelle zur Datenanalyse. Dabei kommen folgende Technologien zum Einsatz.
-            </p>
-
-            <div class="skills-content skills-animation">
-
-              <div class="progress">
-                <span class="skill"><span>KI Entwicklung: Python (torch)</span> <i class="val">100%</i></span>
-                <div class="progress-bar-wrap">
-                  <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              </div><!-- End Skills Item -->
-
-              <div class="progress">
-                <span class="skill"><span>DatenAnalyse: Python (pandas, sklearn)</span> <i class="val">90%</i></span>
-                <div class="progress-bar-wrap">
-                  <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              </div><!-- End Skills Item -->
-
-              <div class="progress">
-                <span class="skill"><span>LLMs - Hosting, RAG, Evaluation, Finetuning </span> <i class="val">80%</i></span>
-                <div class="progress-bar-wrap">
-                  <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              </div><!-- End Skills Item -->
-
-              <div class="progress">
-                <span class="skill"><span>Nvidia CUDA Optimierungen</span> <i class="val">75%</i></span>
-                <div class="progress-bar-wrap">
-                  <div class="progress-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              </div><!-- End Skills Item -->
-
+            <div class="hero-cta">
+              <a href="#projekte" class="btn btn-primary">Projekte ansehen</a>
+              <a href="html/portfolio/portfolio-dl.html" class="btn btn-ghost">Zeitreihen-Transformer: Aufbau &amp; Einsätze</a>
             </div>
+            <div class="trust-row">
+              <span class="chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg> Computerlinguist &amp; KI-Forscher</span>
+              <span class="chip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> Münsterland &amp; remote</span>
+            </div>
+          </div>
 
+          <div class="hero-visual reveal" style="--reveal-delay:150ms">
+            <div class="terminal" aria-label="Illustration einer Evaluationspipeline">
+              <div class="terminal-head">
+                <span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>
+                <span class="ttitle">eval-suite — backtest.yaml</span>
+              </div>
+              <div class="terminal-body" id="terminalBody">
+<span class="t-prompt">$</span> <span class="t-cmd">eval-suite run --config backtest.yaml</span>
+
+point-forecast   <span class="t-ok">✓ pass</span>   MASE 0.82
+anomaly-detect   <span class="t-ok">✓ pass</span>   F1 0.91
+drift-monitor    <span class="t-ok">✓ pass</span>   p95 41 ms
+
+<span class="t-ok">✓</span> 3/3 Suiten bestanden · Seed 42 · 1.9 s
+<span class="t-dim"># Illustration – Methodik &amp; Visualisierungen auf den Projektseiten</span>              </div>
+            </div>
+            <p class="terminal-note">Evaluations-Suite im Terminal-Stil – die Methodik dahinter auf den Projektseiten.</p>
           </div>
         </div>
 
-      </div>
-
-    </section><!-- /Skills Section -->
-
-    <!-- Services Section -->
-    <section id="services" class="services section light-background">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Services</h2>
-        <p>Hochperformante Automatisierungslösungen und KI Anwendungen</p>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="row gy-4">
-
-          <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="100">
-            <div class="service-item position-relative">
-              <div class="icon"><i class="bi bi-activity icon"></i></div>
-              <h4><a href="html/portfolio/portfolio-llm.html" class="stretched-link">LLM Evaluation</a></h4>
-              <p>Sie haben Agenten und LLMs in Ihrem Unternehmen im Einsatz?</p>
-              <p>Dann helfe ich Ihnen ihre Workloads zu optimieren und die Ergebnisse zu maximieren.</p>
-              <p>Dabei hilft meine akademische Expertise als Computerlinguist und langjährige Erfahrung in der Softwareentwicklung um Ihre KI Lösungen zu verbessern.</p>
-            </div>
-          </div><!-- End Service Item -->
-
-          <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="200">
-            <div class="service-item position-relative">
-              <div class="icon"><i class="bi bi-bounding-box-circles icon"></i></div>
-              <h4><a href="html/portfolio/portfolio-dl.html" class="stretched-link">Deep Learning Libraries</a></h4>
-              <p>Sie haben eigene Daten die Sie analysieren möchten?</p>
-              <p>Kein Problem! Hier finden sie eine Deep Learning Lösung die zu ihren Daten passt und ihnen Muster wie Anomalien und Vorhersagen in effizienten Workloads präsentiert.</p>
-              <p>Meine entwickelte Software ist EU Ai ACT und DSGVO konform und wurde bereits im Banken und Finanzsektor im Zuge einer Forschungsstelle implementiert.</p>
-            </div>
-          </div><!-- End Service Item -->
-
-          <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="300">
-            <div class="service-item position-relative">
-              <div class="icon"><i class="bi bi-calendar4-week icon"></i></div>
-              <h4><a href="html/portfolio/portfolio-infrastruktur.html" class="stretched-link">Beratung - Infrastruktur</a></h4>
-              <p>Egal ob git, atlassian oder MS Azure.</p>
-              <p>Für Ihre KI Landschaft biete ich Administration und Skript Automatisierung an.</p>
-            </div>
-          </div><!-- End Service Item -->
-
-          <div class="col-xl-3 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="400">
-            <div class="service-item position-relative">
-              <div class="icon"><i class="bi bi-camera2"></i></div>
-              <h4><a href="html/portfolio/portfolio-fullstack.html" class="stretched-link">Full Stack Entwicklung</a></h4>
-              <p>Sind sie sich nicht sicher ob Ihr Unternehmen KI bereit ist?</p>
-              <p>Nehmen Sie gerne Kontakt auf, mit meiner langjährigen Erfahrung in der Fullstack Entwicklung helfe ich Ihnen bei Ihren Automatisierungsprojekten.</p>
-            </div>
-          </div><!-- End Service Item -->
-
-        </div>
-
-      </div>
-
-    </section><!-- /Services Section -->
-
-    <!-- Call To Action Section -->
-    <section id="call-to-action" class="call-to-action section dark-background">
-
-      <img src="assets/img/cta-bg.jpg" alt="">
-
-      <div class="container">
-
-        <div class="row" data-aos="zoom-in" data-aos-delay="100">
-          <div class="col-xl-9 text-center text-xl-start">
-            <h3>Nehmen sie gerne noch heute Kontakt auf</h3>
-            <p>Um Ihre ganz individuellen Vorstellungen kennenzulernen schreiben sie gerne eine Email</p>
+        <!-- Fakten-Leiste: schnelle Orientierung für Recruiter und Kunden -->
+        <div class="hero-facts reveal" style="--reveal-delay:250ms">
+          <div class="fact">
+            <span class="fact-k">Atruvia AG</span>
+            <span class="fact-v">2 Jahre Anomalieerkennung auf Netzwerkdaten im Dauerbetrieb</span>
           </div>
-          <div class="col-xl-3 cta-btn-container text-center">
-            <a class="cta-btn align-middle" href="#contact">Kontakt aufnehmen</a>
+          <div class="fact">
+            <span class="fact-k">BA-Thesis</span>
+            <span class="fact-v">Deep Learning zur Erkennung von Sturzgefährdung (LTMM, PhysioNet)</span>
+          </div>
+          <div class="fact">
+            <span class="fact-k">Live-Demo</span>
+            <span class="fact-v">LLM-Evaluation-Sandbox läuft direkt im Browser – ohne Server</span>
+          </div>
+          <div class="fact">
+            <span class="fact-k">Regulierte Umgebungen</span>
+            <span class="fact-v">DSGVO &amp; EU AI Act von der Architektur bis zur Doku mitgedacht</span>
           </div>
         </div>
-
       </div>
-
-    </section><!-- /Call To Action Section -->
-
-    <!-- Why Us Section -->
-    <section id="why-us" class="section why-us light-background" data-builder="section">
-
-      <div class="container-fluid">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-7 d-flex flex-column justify-content-center order-2 order-lg-1">
-
-            <div class="content px-xl-5" data-aos="fade-up" data-aos-delay="100">
-              <h3><span><strong>KI & Automatisierung</span> - <span>Antworten auf zentrale Fragen.</span></strong></h3>
-              <p>
-                Wie lassen sich KI, Automatisierung und moderne Software sinnvoll in bestehende Unternehmensprozesse integrieren?
-              </p>
-            </div>
-
-            <div class="faq-container px-xl-5" data-aos="fade-up" data-aos-delay="200">
-
-              <div class="faq-item faq-active">
-                <h3><span>01</span> Wann lohnt sich der Einsatz von KI im Unternehmen wirklich?</h3>
-                <div class="faq-content">
-                  <p>
-                    KI lohnt sich besonders dann, wenn wiederkehrende Entscheidungen oder text- bzw. datenbasierte Prozesse skaliert werden sollen.
-                    Typische Beispiele sind Support-Automatisierung, Dokumentenverarbeitung oder interne Wissenssysteme.
-                  </p>
-                  <p>
-                    Wichtig ist nicht die Technologie selbst, sondern ein klar definierter Use Case mit messbarem Mehrwert.
-                  </p>
-                </div>
-                <i class="faq-toggle bi bi-chevron-right"></i>
-              </div>
-
-              <div class="faq-item">
-                <h3><span>02</span> Was ist der Unterschied zwischen klassischer Automatisierung und KI?</h3>
-                <div class="faq-content">
-                  <p>
-                    Klassische Automatisierung folgt festen Regeln und Abläufen (z. B. RPA oder Skripte).
-                    KI hingegen kann unstrukturierte Daten wie Texte, Bilder oder Sprache verarbeiten und darauf basierend Entscheidungen unterstützen.
-                  </p>
-                  <p>
-                    In der Praxis werden beide Ansätze oft kombiniert, um robuste End-to-End-Prozesse zu bauen.
-                  </p>
-                </div>
-                <i class="faq-toggle bi bi-chevron-right"></i>
-              </div>
-
-              <div class="faq-item">
-                <h3><span>03</span> Wie sieht eine typische KI-Integration in bestehende Systeme aus?</h3>
-                <div class="faq-content">
-                  <p>
-                    In der Regel wird ein KI-Modell über eine API in bestehende Software integriert.
-                    Dabei bleibt die bestehende Anwendung unverändert, während KI-Funktionen modular ergänzt werden.
-                  </p>
-                  <p>
-                    Dadurch entsteht eine flexible Architektur, die sich schrittweise erweitern lässt.
-                  </p>
-                </div>
-                <i class="faq-toggle bi bi-chevron-right"></i>
-              </div>
-
-              <div class="faq-item">
-                <h3><span>04</span> Welche Rolle spielt Infrastruktur bei KI-Projekten?</h3>
-                <div class="faq-content">
-                  <p>
-                    Die Infrastruktur ist entscheidend für Stabilität, Skalierbarkeit und Kostenkontrolle.
-                    Ohne saubere Pipelines für Daten, Training und Deployment lassen sich KI-Systeme kaum produktiv betreiben.
-                  </p>
-                  <p>
-                    Cloud-Umgebungen, CI/CD und Versionierung sind dabei zentrale Bausteine.
-                  </p>
-                </div>
-                <i class="faq-toggle bi bi-chevron-right"></i>
-              </div>
-
-              <div class="faq-item">
-                <h3><span>05</span> Wie schnell lassen sich erste Ergebnisse mit KI oder Automatisierung erzielen?</h3>
-                <div class="faq-content">
-                  <p>
-                    Erste Prototypen sind oft innerhalb weniger Tage bis Wochen möglich, abhängig von Datenlage und Komplexität.
-                  </p>
-                  <p>
-                    Entscheidend ist ein klar abgegrenzter Startbereich, der anschließend iterativ erweitert wird.
-                  </p>
-                </div>
-                <i class="faq-toggle bi bi-chevron-right"></i>
-              </div>
-
-            </div>
-
-          </div>
-
-          <div class="col-lg-5 order-1 order-lg-2 why-us-img">
-            <img src="assets/img/why-us.png" class="img-fluid" alt="" data-aos="zoom-in" data-aos-delay="100">
-          </div>
-
-        </div>
-
-      </div>
-
     </section>
-    <!-- /Why Us Section -->
 
-    <!-- Team Section -->
-    <section id="team" class="team section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Team</h2>
-        <p>Ihr Ansprechpartner für Künstliche Intelligenz und Automatisierung.</p>
-      </div><!-- End Section Title -->
-
+    <!-- ======= Über mich ======= -->
+    <section id="ueber-mich" class="section section-soft">
       <div class="container">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <div class="team-member d-flex align-items-start">
-              <div class="pic"><img src="assets/img/team/team-1.jpg" class="img-fluid" alt=""></div>
-              <div class="member-info">
-                <h4>Niels Hempelmann</h4>
-                <span>Deep Learning Entwickler & Fullstack Entwickler.</span>
-                <p>Ihr Ansprechpartner für Beratung und Entwicklung im Bereich KI & Automatisierung.</p>
-                <div class="social">
-                  <a href="mailto:hempelmann.niels@gmail.com"><i class="bi bi-envelope"></i></a>
-                </div>
-              </div>
-            </div>
-          </div><!-- End Team Member -->
+        <div class="section-head reveal">
+          <div class="section-eyebrow">01 — Über mich</div>
+          <h2>Softwareentwicklung aus dem Münsterland.</h2>
+          <p class="lead">Von der Modellarchitektur bis zum produktiven Betrieb – Entwicklung und Evaluation aus einer Hand.</p>
         </div>
-      </div>
 
-    </section><!-- /Team Section -->
+        <div class="about-grid">
+          <div class="reveal">
+            <p>
+              Als Computerlinguist und KI-Forscher entwickle ich eigene Deep-Learning-Modelle:
+              Transformer- und LSTM-Architekturen für Zeitreihen-Forecasting und Anomalieerkennung
+              ebenso wie Evaluationspipelines für LLMs und Agenten. Im Vordergrund stehen
+              reproduzierbare Trainings, belastbare Metriken und Modelle, die sich sauber in
+              bestehende Systeme integrieren lassen.
+            </p>
+            <p>
+              Als Softwareentwickler überführe ich Modelle in produktionsreife Software –
+              API-Endpunkte, CI/CD-Pipelines und automatisierte Workflows. Bei regulierten
+              Anwendungen berücksichtige ich EU AI Act und DSGVO von der Architektur bis zur
+              Dokumentation.
+            </p>
+            <ul class="check-list">
+              <li>
+                <span class="check-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span>Transformer- und LSTM-Modelle für Zeitreihen-Forecasting und Anomalieerkennung</span>
+              </li>
+              <li>
+                <span class="check-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span>Evaluations-Suiten mit Metriken wie MASE, RMSE und Faithfulness</span>
+              </li>
+              <li>
+                <span class="check-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span>Integration über API-Endpunkte, CI/CD und automatisierte Workflows</span>
+              </li>
+            </ul>
+            <a href="#kontakt" class="btn btn-ghost">Unverbindlich Kontakt aufnehmen</a>
+          </div>
 
-    <section id="contact" class="team section">
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Kontakt</h2>
-        <p>Unverbindlich Kontakt aufnehmen.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-5">
-
-            <div class="info-wrap">
-              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="200">
-                <i class="bi bi-geo-alt flex-shrink-0"></i>
-                <div>
-                  <h3>Address</h3>
-                  <p>Münster, NRW. Germany</p>
-                </div>
-              </div><!-- End Info Item -->
-
-              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
-                <i class="bi bi-envelope flex-shrink-0" href="mailto:hempelmann.niels@gmail.com"></i>
-                <div>
-                  <h3>Email Us</h3>
+          <div class="reveal" style="--reveal-delay:120ms">
+            <div class="profile-card">
+              <img src="assets/img/team/team-1.jpg" alt="Porträt von Niels Hempelmann, Deep-Learning- und Fullstack-Entwickler aus Münster">
+              <div class="profile-meta">
+                <h3>Niels Hempelmann</h3>
+                <div class="role">Deep Learning &amp; Fullstack Entwickler</div>
+                <div class="profile-links">
+                  <a href="https://github.com/hemniels" target="_blank" rel="noopener">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.95.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.2.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                    GitHub
+                  </a>
                   <a href="mailto:hempelmann.niels@gmail.com">
-                    hempelmann.niels@gmail.com
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                    E-Mail
                   </a>
                 </div>
-              </div><!-- End Info Item -->
-              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d157383.7950847324!2d7.459288247936199!3d51.94997035397804!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47b9bac399f760df%3A0x21eb4ca77bf328eb!2zTcO8bnN0ZXI!5e0!3m2!1sde!2sde!4v1722881804115!5m2!1sde!2sde" frameborder="0" style="border:0; width: 100%; height: 270px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Fähigkeiten ======= -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="section-eyebrow">02 — Fähigkeiten</div>
+          <h2>Technologien, mit denen ich arbeite.</h2>
+          <p class="lead">Von der Modellarchitektur bis zum GPU-Cluster – vier Kerngebiete, aus denen produktionsnahe KI besteht.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <div class="skill-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></div>
+            <h3>KI-Entwicklung</h3>
+            <div class="tag-row">
+              <span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">CUDA-Optimierung</span><span class="tag">LSTM / Transformer</span>
             </div>
           </div>
 
+          <div class="skill-card reveal" style="--reveal-delay:80ms">
+            <div class="skill-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg></div>
+            <h3>Datenanalyse</h3>
+            <div class="tag-row">
+              <span class="tag">pandas</span><span class="tag">scikit-learn</span><span class="tag">Zeitreihen</span><span class="tag">Anomalieerkennung</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal" style="--reveal-delay:160ms">
+            <div class="skill-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <h3>LLMs &amp; Agenten</h3>
+            <div class="tag-row">
+              <span class="tag">Hosting</span><span class="tag">RAG</span><span class="tag">Finetuning</span><span class="tag">Evaluation</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal" style="--reveal-delay:240ms">
+            <div class="skill-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
+            <h3>Infrastruktur &amp; DevOps</h3>
+            <div class="tag-row">
+              <span class="tag">Git</span><span class="tag">Atlassian</span><span class="tag">MS Azure</span><span class="tag">CI/CD</span><span class="tag">Linux · GPU-Cluster</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Projekte ======= -->
+    <section id="projekte" class="section section-soft">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="section-eyebrow">03 — Projekte</div>
+          <h2>Einsätze, die man sich direkt ansehen kann.</h2>
+          <p class="lead">Die LLM-Sandbox läuft als Live-Demo im Browser. Die Zeitreihen-Seiten zeigen die Nutzung der Bibliothek an konkreten Einsätzen – BA-Thesis (Sturzgefährdung) und Netzwerktechnik (Atruvia AG) – als Visualisierungen mit fixen Daten, ganz ohne Server.</p>
         </div>
 
+        <div class="projects-grid">
+          <!-- Projekt 1: LLM Evaluation (Live-Demo) -->
+          <a class="project-card reveal" href="html/portfolio/portfolio-llm.html">
+            <div class="project-top">
+              <div class="project-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg></div>
+              <span class="badge badge-demo">● Live-Demo</span>
+            </div>
+            <h3>LLM Evaluation Sandbox</h3>
+            <p class="desc">
+              Bewertung von LLM-Antworten mit definierten Metriken – Faithfulness, Relevanz,
+              Vollständigkeit und Halluzinationsrisiko. Die Sandbox zeigt im Browser, wie sich
+              Modellqualität mit Zahlen statt Bauchgefühl belegen lässt.
+            </p>
+            <div class="project-visual">
+              <div class="mini-bars" aria-hidden="true">
+                <div class="mini-bar-row"><span>Faithfulness</span><div class="mini-track"><div class="mini-fill" style="width:94%"></div></div><span class="val">0.94</span></div>
+                <div class="mini-bar-row"><span>Relevanz</span><div class="mini-track"><div class="mini-fill" style="width:91%"></div></div><span class="val">0.91</span></div>
+                <div class="mini-bar-row"><span>Halluzination</span><div class="mini-track"><div class="mini-fill danger" style="width:8%"></div></div><span class="val">0.08</span></div>
+              </div>
+            </div>
+            <div class="project-foot">
+              <span class="tag-row"><span class="tag">RAG</span><span class="tag">Agenten</span><span class="tag">Metriken</span></span>
+              <span class="more">Details &amp; Demo →</span>
+            </div>
+          </a>
+
+          <!-- Projekt 2: DL Library (Live-Demo) -->
+          <a class="project-card reveal" href="html/portfolio/portfolio-dl.html" style="--reveal-delay:100ms">
+            <div class="project-top">
+              <div class="project-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+              <span class="badge">Bibliothek</span>
+            </div>
+            <h3>Deep Learning Library</h3>
+            <p class="desc">
+              PyTorch-Bibliothek für Zeitreihen-Forecasting und Anomalieerkennung mit Transformer- und
+              LSTM-Architekturen. Die Seite erklärt den Aufbau eines Zeitreihen-Transformers – zwei
+              Einsatzseiten zeigen die Nutzung an BA-Thesis und Netzwerkdaten.
+            </p>
+            <div class="project-visual">
+              <svg viewBox="0 0 320 100" width="100%" height="auto" aria-hidden="true">
+                <line x1="208" y1="14" x2="208" y2="92" stroke="rgba(74,66,55,.35)" stroke-width="1" stroke-dasharray="3 4"/>
+                <polyline points="8,84 28,70 48,78 68,58 88,66 108,50 128,60 148,44 168,54 188,38 208,50" fill="none" stroke="#b34a25" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+                <polyline points="208,50 228,36 248,42 268,30 288,24 308,32" fill="none" stroke="#3e6e8e" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round"/>
+                <circle cx="268" cy="30" r="4" fill="#c0453a" stroke="#fbf8f2" stroke-width="1.5"/>
+                <circle cx="308" cy="32" r="4" fill="#c0453a" stroke="#fbf8f2" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="project-foot">
+              <span class="tag-row"><span class="tag">PyTorch</span><span class="tag">Transformer</span><span class="tag">Zeitreihen</span></span>
+              <span class="more">Details &amp; Einsätze →</span>
+            </div>
+          </a>
+
+          <!-- Projekt 3: Evaluation Suite (Report-Ansicht) -->
+          <a class="project-card reveal" href="html/portfolio/portfolio-evaluation.html">
+            <div class="project-top">
+              <div class="project-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+              <span class="badge badge-visual">● Report-Ansicht</span>
+            </div>
+            <h3>Evaluation Suite für Zeitreihenmodelle</h3>
+            <p class="desc">
+              Python-native Suite für die Bewertung von Prognosemodellen: Rolling-Origin-Backtesting,
+              Metriken wie MASE und sMAPE, Signifikanztests und Report-Ausgabe im Terminal und als Datei.
+            </p>
+            <div class="project-visual">
+              <div class="mini-term" aria-hidden="true">
+                <div><span class="dim">$</span> eval-suite run --config backtest.yaml</div>
+                <div>fold 1/8 <span class="accent">·</span> MASE 0.84 <span class="dim">·</span> RMSE 0.31 <span class="ok">✓</span></div>
+                <div>fold 2/8 <span class="accent">·</span> MASE 0.79 <span class="dim">·</span> RMSE 0.29 <span class="ok">✓</span></div>
+                <div><span class="ok">✓ 8/8 Folds bestanden</span> <span class="dim">· report.json geschrieben</span></div>
+              </div>
+            </div>
+            <div class="project-foot">
+              <span class="tag-row"><span class="tag">Python</span><span class="tag">pytest</span><span class="tag">Backtesting</span><span class="tag">MASE</span></span>
+              <span class="more">Details &amp; Report →</span>
+            </div>
+          </a>
+
+          <!-- Projekt 4: BA-Thesis Sturzgefährdung -->
+          <a class="project-card reveal" href="html/portfolio/portfolio-ba-thesis.html">
+            <div class="project-top">
+              <div class="project-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <span class="badge badge-visual">● Forecast &amp; Anomalie</span>
+            </div>
+            <h3>BA-Thesis: Sturzgefährdung</h3>
+            <p class="desc">
+              Deep-Learning-basierte Erkennung von Sturzgefährdung: Decoder-Only-Transformer mit
+              Patching gegen LSTM-Autoencoder auf dem LTMM-Datensatz (PhysioNet) – Forecast und
+              unüberwachte Anomalieerkennung mit echten Ergebnissen und öffentlichem Code.
+            </p>
+            <div class="project-visual">
+              <svg viewBox="0 0 320 100" width="100%" height="auto" aria-hidden="true">
+                <line x1="200" y1="14" x2="200" y2="92" stroke="rgba(74,66,55,.35)" stroke-width="1" stroke-dasharray="3 4"/>
+                <polygon points="200,58 240,50 280,44 312,38 312,62 280,66 240,70 200,70" fill="rgba(62,110,142,.12)"/>
+                <polyline points="8,84 38,78 68,82 98,66 128,72 158,56 188,62 200,58" fill="none" stroke="#b34a25" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+                <polyline points="200,58 240,50 280,44 312,38" fill="none" stroke="#3e6e8e" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="project-foot">
+              <span class="tag-row"><span class="tag">Transformer</span><span class="tag">Anomalieerkennung</span><span class="tag">LTMM · PhysioNet</span></span>
+              <span class="more">Details &amp; Ergebnisse →</span>
+            </div>
+          </a>
+
+          <!-- Projekt 5: Netzwerktechnik Atruvia -->
+          <a class="project-card reveal" href="html/portfolio/portfolio-netzwerk.html" style="--reveal-delay:100ms">
+            <div class="project-top">
+              <div class="project-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="6" rx="1.5"/><rect x="2" y="15" width="20" height="6" rx="1.5"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div>
+              <span class="badge badge-visual">● Anomalie-Ansicht</span>
+            </div>
+            <h3>Netzwerktechnik – Atruvia AG</h3>
+            <p class="desc">
+              Zwei Jahre Dauerbetrieb der Anomalieerkennung über Netzwerkdaten bei der Atruvia AG –
+              mit der eigenen Zeitreihen-Bibliothek. Die Seite zeigt die Pipeline vom Messwert zum
+              Alarm samt 24-h-Beispiel.
+            </p>
+            <div class="project-visual">
+              <svg viewBox="0 0 320 100" width="100%" height="auto" aria-hidden="true">
+                <rect x="8" y="12" width="84" height="80" fill="rgba(74,66,55,.07)"/>
+                <rect x="196" y="12" width="36" height="80" fill="rgba(192,69,58,.12)" stroke="rgba(192,69,58,.75)" stroke-width="1" stroke-dasharray="4 3"/>
+                <polyline points="8,88 48,86 88,82 128,62 168,48 196,54 210,30 226,38 250,60 285,74 312,80" fill="none" stroke="#b34a25" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="project-foot">
+              <span class="tag-row"><span class="tag">Atruvia AG</span><span class="tag">Anomalieerkennung</span><span class="tag">Netzwerkdaten</span></span>
+              <span class="more">Details &amp; Score →</span>
+            </div>
+          </a>
+
+          <!-- Projekt 6: Fullstack -->
+          <a class="project-card reveal" href="html/portfolio/portfolio-fullstack.html" style="--reveal-delay:100ms">
+            <div class="project-top">
+              <div class="project-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+              <span class="badge">Automatisierung</span>
+            </div>
+            <h3>Fullstack-Entwicklung</h3>
+            <p class="desc">
+              Integration von ML-Modellen über stabile API-Endpunkte: Python-Services, n8n- und
+              UiPath-Workflows sowie Container-Deployments. Ziel ist Automatisierung, die auch
+              nach Monaten noch wartbar bleibt.
+            </p>
+            <div class="project-foot">
+              <span class="tag-row"><span class="tag">API-Design</span><span class="tag">n8n</span><span class="tag">UiPath</span><span class="tag">Docker</span></span>
+              <span class="more">Details ansehen →</span>
+            </div>
+          </a>
+
+          <!-- CTA-Kachel -->
+          <a class="project-cta reveal" href="#kontakt" style="--reveal-delay:100ms">
+            <span class="badge">Offen für Anfragen</span>
+            <h3>Ihr Anwendungsfall hier?</h3>
+            <p class="desc">
+              Wenn es in Ihrem Projekt um Zeitreihen, Textdaten oder Automatisierung geht,
+              schreiben Sie mir – Sie erhalten eine konkrete Einschätzung statt einer Standardantwort.
+            </p>
+            <div class="project-foot">
+              <span class="tag-row"><span class="tag">Unverbindlich</span><span class="tag">Direkter Draht</span></span>
+              <span class="more">Kontakt aufnehmen →</span>
+            </div>
+          </a>
+        </div>
       </div>
+    </section>
 
-    </section><!-- /Contact Section -->
+    <!-- ======= FAQ ======= -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="section-eyebrow">04 — FAQ</div>
+          <h2>KI &amp; Automatisierung – Antworten auf zentrale Fragen.</h2>
+          <p class="lead">Wie lassen sich KI, Automatisierung und moderne Software sinnvoll in bestehende Unternehmensprozesse integrieren?</p>
+        </div>
 
+        <div class="faq-wrap reveal">
+          <details class="faq" open>
+            <summary><span><span class="faq-num">01</span>Wann lohnt sich der Einsatz von KI im Unternehmen wirklich?</span><span class="faq-plus">+</span></summary>
+            <div class="faq-body">
+              <p>KI lohnt sich besonders dann, wenn wiederkehrende Entscheidungen oder text- bzw. datenbasierte Prozesse skaliert werden sollen. Typische Beispiele sind Support-Automatisierung, Dokumentenverarbeitung oder interne Wissenssysteme.</p>
+              <p>Wichtig ist nicht die Technologie selbst, sondern ein klar definierter Use Case mit einer Zielmetrik – etwa Antwortqualität, Durchsatz oder Fehlerrate.</p>
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary><span><span class="faq-num">02</span>Was ist der Unterschied zwischen klassischer Automatisierung und KI?</span><span class="faq-plus">+</span></summary>
+            <div class="faq-body">
+              <p>Klassische Automatisierung folgt festen Regeln und Abläufen (z.&nbsp;B. RPA oder Skripte). KI hingegen kann unstrukturierte Daten wie Texte, Bilder oder Sprache verarbeiten und darauf basierend Entscheidungen unterstützen.</p>
+              <p>In der Praxis werden beide Ansätze oft kombiniert, um robuste End-to-End-Prozesse zu bauen.</p>
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary><span><span class="faq-num">03</span>Wie sieht eine typische KI-Integration in bestehende Systeme aus?</span><span class="faq-plus">+</span></summary>
+            <div class="faq-body">
+              <p>In der Regel wird ein KI-Modell über eine API in bestehende Software integriert. Dabei bleibt die bestehende Anwendung unverändert, während KI-Funktionen modular ergänzt werden.</p>
+              <p>Dadurch entsteht eine flexible Architektur, die sich schrittweise erweitern lässt.</p>
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary><span><span class="faq-num">04</span>Welche Rolle spielt Infrastruktur bei KI-Projekten?</span><span class="faq-plus">+</span></summary>
+            <div class="faq-body">
+              <p>Die Infrastruktur ist entscheidend für Stabilität, Skalierbarkeit und Kostenkontrolle. Ohne saubere Pipelines für Daten, Training und Deployment lassen sich KI-Systeme kaum produktiv betreiben.</p>
+              <p>Versionierung, CI/CD und Monitoring sind dabei zentrale Bausteine – erst sie machen Modelle reproduzierbar und überprüfbar.</p>
+            </div>
+          </details>
+
+          <details class="faq">
+            <summary><span><span class="faq-num">05</span>Wie schnell lassen sich erste Ergebnisse mit KI oder Automatisierung erzielen?</span><span class="faq-plus">+</span></summary>
+            <div class="faq-body">
+              <p>Erste Prototypen sind oft innerhalb weniger Tage bis Wochen möglich, abhängig von Datenlage und Komplexität.</p>
+              <p>Entscheidend ist ein klar abgegrenzter Startbereich, der anschließend iterativ erweitert wird.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Kontakt ======= -->
+    <section id="kontakt" class="section section-soft">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="section-eyebrow">05 — Kontakt</div>
+          <h2>Lassen Sie uns Ihr Projekt besprechen.</h2>
+          <p class="lead">Beschreiben Sie kurz Ihren Anwendungsfall, die Datenlage und das Ziel – Sie erhalten eine konkrete Einschätzung, welche Architektur und welche Metriken dafür sinnvoll sind.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card reveal">
+            <div class="contact-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
+            <div>
+              <h3>E-Mail</h3>
+              <p><a href="mailto:hempelmann.niels@gmail.com">hempelmann.niels@gmail.com</a></p>
+              <p>Unverbindliche Anfrage? Beschreiben Sie kurz Ihren Anwendungsfall und die Datenlage – ich melde mich schnellstmöglich.</p>
+            </div>
+          </div>
+
+          <div class="contact-card reveal" style="--reveal-delay:100ms">
+            <div class="contact-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div>
+              <h3>Standort</h3>
+              <p>Münster, NRW – Deutschland</p>
+              <p>Arbeitet im Münsterland und remote mit Unternehmen aus Banken-, Finanz- und Infrastrukturbereich.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-strip reveal">
+          <div>
+            <h3>Bereit für den ersten Schritt?</h3>
+            <p>Von der ersten Ideen-Skizze bis zur produktiven KI-Lösung.</p>
+          </div>
+          <a href="mailto:hempelmann.niels@gmail.com" class="btn btn-primary">Jetzt E-Mail schreiben</a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer id="footer" class="footer">
-
-    <div class="container footer-top">
-      <div class="row gy-4">
-        <div class="col-lg-4 col-md-6 footer-about">
-          <a href="index.html" class="d-flex align-items-center">
-            <span class="sitename">N. Hempelmann</span>
-          </a>
-          <div class="footer-contact pt-3">
-            <p>Münster, NRW. Germany</p>
-            <p><strong>Email:</strong> <span>hempelmann.niels@gmail.com</span></p>
+  <!-- ======= Footer ======= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="#hero" class="logo">hemniels<span class="dot">.</span></a>
+          <p style="margin-top:14px">
+            Deep Learning &amp; Fullstack-Entwicklung aus Münster.
+            Transformer-Modelle für Zeitreihen, Evaluations-Suiten für LLMs und KI-Infrastruktur
+            mit Blick auf EU AI Act und DSGVO.
+          </p>
+          <div class="footer-social">
+            <a href="https://github.com/hemniels" target="_blank" rel="noopener" aria-label="GitHub-Profil von Niels Hempelmann">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.34.95.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.2.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </a>
+            <a href="mailto:hempelmann.niels@gmail.com" aria-label="E-Mail an Niels Hempelmann schreiben">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            </a>
           </div>
         </div>
 
-        <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Menu</h4>
-          <ul>
-            <li><i class="bi bi-chevron-right"></i> <a href="#hero">Home</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="#about">About us</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="#contact">Kontakt</a></li>
+        <div>
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#hero">Start</a></li>
+            <li><a href="#ueber-mich">Über mich</a></li>
+            <li><a href="#projekte">Projekte</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
           </ul>
         </div>
 
-        <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Mein Portfolio</h4>
-          <ul>
-              <li><i class="bi bi-chevron-right"></i> <a href="html/portfolio/portfolio-dl.html">DL Library</a></li>
-              <li><i class="bi bi-chevron-right"></i> <a href="html/portfolio/portfolio-llm.html">LLM Evaluation</a></li>
-              <li><i class="bi bi-chevron-right"></i> <a href="html/portfolio/portfolio-infrastruktur.html">Beratung - Infrastruktur</a></li>
-              <li><i class="bi bi-chevron-right"></i> <a href="html/portfolio/portfolio-fullstack.html">Fullstack Entwicklung</a></li>
+        <div>
+          <h4>Projekte</h4>
+          <ul class="footer-links">
+            <li><a href="html/portfolio/portfolio-llm.html">LLM Evaluation</a></li>
+            <li><a href="html/portfolio/portfolio-dl.html">Deep Learning Library</a></li>
+            <li><a href="html/portfolio/portfolio-evaluation.html">Evaluation Suite</a></li>
+<li><a href="html/portfolio/portfolio-ba-thesis.html">BA-Thesis – Sturzgefährdung</a></li>
+            <li><a href="html/portfolio/portfolio-netzwerk.html">Netzwerktechnik – Atruvia</a></li>
+            <li><a href="html/portfolio/portfolio-fullstack.html">Fullstack-Entwicklung</a></li>
           </ul>
         </div>
 
-        <div class="col-lg-4 col-md-12">
-          <h4>Follow Us</h4>
-          <p>Bleibe auf dem Laufenden.</p>
-          <div class="social-links d-flex">
-            <a href="https://google.com"><i class="bi bi-twitter-x"></i></a>
-            <a href="https://google.com"><i class="bi bi-facebook"></i></a>
-            <a href="https://google.com"><i class="bi bi-instagram"></i></a>
-            <a href="https://google.com"><i class="bi bi-linkedin"></i></a>
-          </div>
+        <div>
+          <h4>Rechtliches</h4>
+          <ul class="footer-links">
+            <li><a href="impressum.html">Impressum</a></li>
+            <li><a href="datenschutz.html">Datenschutz</a></li>
+          </ul>
+          <p style="margin-top:16px;font-size:.85rem">
+            Diese Seite läuft ohne Tracking, ohne Cookies und ohne externe Dienste.
+          </p>
         </div>
+      </div>
 
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Niels Hempelmann. Alle Rechte vorbehalten.</span>
+        <span>Eigenes Design – umgesetzt ohne Framework.</span>
       </div>
     </div>
-
-    <div class="container copyright text-center mt-4">
-      <p>© <span>Copyright</span> <strong class="px-1 sitename">Arsha</strong> <span>All Rights Reserved</span></p>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you've purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
-      </div>
-    </div>
-
   </footer>
 
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <a href="#hero" id="scroll-top" class="scroll-top" aria-label="Nach oben scrollen">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </a>
 
-  <!-- Preloader -->
-  <div id="preloader"></div>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-
-  <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
-
 </body>
 
 </html>

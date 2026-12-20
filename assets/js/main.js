@@ -1,230 +1,158 @@
-/**
-* Template Name: Arsha
-* Template URL: https://bootstrapmade.com/arsha-free-bootstrap-html-template-corporate/
-* Updated: Jun 29 2024 with Bootstrap v5.3.3
-* Author: BootstrapMade.com
-* License: https://bootstrapmade.com/license/
-*/
-
-(function() {
+/* =========================================================
+   Niels Hempelmann – Portfolio (v4: Warm Professional UI)
+   Leichtgewichtiges Vanilla-JS ohne Abhängigkeiten.
+   - Header/Zustand + Scroll-Top in einem rAF-gedrosselten
+     Scroll-Handler (statt zwei separaten Listenern)
+   - Robustes Projekte-Dropdown: keine Hover-Lücke, öffnet
+     per Maus (:hover), Tastatur (:focus-within) und Touch
+     (erster Tipp öffnet, zweiter navigiert)
+   - Scrollspy, Reveal-Animationen, Footer-Jahr
+   ========================================================= */
+(function () {
   "use strict";
 
-  /**
-   * Apply .scrolled class to the body as the page is scrolled down
-   */
-  function toggleScrolled() {
-    const selectBody = document.querySelector('body');
-    const selectHeader = document.querySelector('#header');
-    if (!selectHeader.classList.contains('scroll-up-sticky') && !selectHeader.classList.contains('sticky-top') && !selectHeader.classList.contains('fixed-top')) return;
-    window.scrollY > 100 ? selectBody.classList.add('scrolled') : selectBody.classList.remove('scrolled');
+  /* ---------- Header-Zustand + Scroll-Top (ein Handler, rAF) ---------- */
+  const header = document.getElementById("header");
+  const scrollTop = document.getElementById("scroll-top");
+  let scrollTicking = false;
+
+  function applyScrollState() {
+    scrollTicking = false;
+    const y = window.scrollY;
+    if (header) header.classList.toggle("scrolled", y > 24);
+    if (scrollTop) scrollTop.classList.toggle("show", y > 520);
   }
-
-  document.addEventListener('scroll', toggleScrolled);
-  window.addEventListener('load', toggleScrolled);
-
-  /**
-   * Mobile nav toggle
-   */
-  const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
-
-  function mobileNavToogle() {
-    document.querySelector('body').classList.toggle('mobile-nav-active');
-    mobileNavToggleBtn.classList.toggle('bi-list');
-    mobileNavToggleBtn.classList.toggle('bi-x');
-  }
-  mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
-
-  /**
-   * Hide mobile nav on same-page/hash links
-   */
-  document.querySelectorAll('#navmenu a').forEach(navmenu => {
-    navmenu.addEventListener('click', () => {
-      if (document.querySelector('.mobile-nav-active')) {
-        mobileNavToogle();
-      }
-    });
-
-  });
-
-  /**
-   * Toggle mobile nav dropdowns
-   */
-  document.querySelectorAll('.navmenu .toggle-dropdown').forEach(navmenu => {
-    navmenu.addEventListener('click', function(e) {
-      e.preventDefault();
-      this.parentNode.classList.toggle('active');
-      this.parentNode.nextElementSibling.classList.toggle('dropdown-active');
-      e.stopImmediatePropagation();
-    });
-  });
-
-  /**
-   * Preloader
-   */
-  const preloader = document.querySelector('#preloader');
-  if (preloader) {
-    window.addEventListener('load', () => {
-      preloader.remove();
-    });
-  }
-
-  /**
-   * Scroll top button
-   */
-  let scrollTop = document.querySelector('.scroll-top');
-
-  function toggleScrollTop() {
-    if (scrollTop) {
-      window.scrollY > 100 ? scrollTop.classList.add('active') : scrollTop.classList.remove('active');
+  window.addEventListener("scroll", () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(applyScrollState);
     }
-  }
-  scrollTop.addEventListener('click', (e) => {
-    e.preventDefault();
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
+  }, { passive: true });
+  applyScrollState();
+
+  /* ---------- Mobile Navigation ---------- */
+  const toggle = document.querySelector(".nav-toggle");
+  const navmenu = document.getElementById("navmenu");
+
+  if (toggle && navmenu) {
+    const closeNav = () => {
+      navmenu.classList.remove("nav-open");
+      toggle.setAttribute("aria-expanded", "false");
+    };
+
+    toggle.addEventListener("click", () => {
+      const open = navmenu.classList.toggle("nav-open");
+      toggle.setAttribute("aria-expanded", String(open));
     });
-  });
 
-  window.addEventListener('load', toggleScrollTop);
-  document.addEventListener('scroll', toggleScrollTop);
+    // Menü nach Klick auf einen Haupt-/Unterpunkt schließen
+    navmenu.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => closeNav());
+    });
 
-  /**
-   * Animation on scroll function and init
-   */
-  function aosInit() {
-    AOS.init({
-      duration: 600,
-      easing: 'ease-in-out',
-      once: true,
-      mirror: false
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeNav();
     });
   }
-  window.addEventListener('load', aosInit);
 
-  /**
-   * Initiate glightbox
-   */
-  const glightbox = GLightbox({
-    selector: '.glightbox'
-  });
+  /* ---------- Projekte-Dropdown ----------
+     Problem bis v3: Das Panel hing mit 8px Abstand unter dem
+     Trigger – beim Überfahren der Lücke ging :hover verloren,
+     das Menü klappte zu und ließ sich nicht anklicken.
+     Neu: Panel sitzt direkt am Trigger (CSS, keine Lücke).
+     Zusätzlich: auf Touch-Geräten öffnet der erste Tipp das
+     Menü, der zweite navigiert; Klick außerhalb und Escape
+     schließen. */
+  const TOUCH_NAV = window.matchMedia("(hover: none)");
+  const dropdowns = Array.from(document.querySelectorAll(".navmenu .dropdown"));
 
-  /**
-   * Init swiper sliders
-   */
-  function initSwiper() {
-    document.querySelectorAll(".init-swiper").forEach(function(swiperElement) {
-      let config = JSON.parse(
-        swiperElement.querySelector(".swiper-config").innerHTML.trim()
-      );
-
-      if (swiperElement.classList.contains("swiper-tab")) {
-        initSwiperWithCustomPagination(swiperElement, config);
-      } else {
-        new Swiper(swiperElement, config);
+  const closeAllDropdowns = (except) => {
+    dropdowns.forEach((dd) => {
+      if (dd !== except) {
+        dd.classList.remove("open");
+        const t = dd.querySelector(":scope > a");
+        if (t) t.setAttribute("aria-expanded", "false");
       }
     });
-  }
+  };
 
-  window.addEventListener("load", initSwiper);
+  dropdowns.forEach((dd) => {
+    const trigger = dd.querySelector(":scope > a");
+    if (!trigger) return;
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.setAttribute("aria-haspopup", "true");
 
-  /**
-   * Frequently Asked Questions Toggle
-   */
-  document.querySelectorAll('.faq-item h3, .faq-item .faq-toggle').forEach((faqItem) => {
-    faqItem.addEventListener('click', () => {
-      faqItem.parentNode.classList.toggle('faq-active');
+    trigger.addEventListener("click", (e) => {
+      if (!TOUCH_NAV.matches) return; // Maus/Tastatur: Link navigiert normal
+      if (!dd.classList.contains("open")) {
+        e.preventDefault();          // erster Tipp: nur aufklappen
+        closeAllDropdowns(dd);
+        dd.classList.add("open");
+        trigger.setAttribute("aria-expanded", "true");
+      }
+      // zweiter Tipp: Navigation wie gewohnt
     });
-  });
 
-  /**
-   * Animate the skills items on reveal
-   */
-  let skillsAnimation = document.querySelectorAll('.skills-animation');
-  skillsAnimation.forEach((item) => {
-    new Waypoint({
-      element: item,
-      offset: '80%',
-      handler: function(direction) {
-        let progress = item.querySelectorAll('.progress .progress-bar');
-        progress.forEach(el => {
-          el.style.width = el.getAttribute('aria-valuenow') + '%';
-        });
+    dd.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && dd.classList.contains("open")) {
+        dd.classList.remove("open");
+        trigger.setAttribute("aria-expanded", "false");
+        trigger.focus();
       }
     });
   });
 
-  /**
-   * Init isotope layout and filters
-   */
-  document.querySelectorAll('.isotope-layout').forEach(function(isotopeItem) {
-    let layout = isotopeItem.getAttribute('data-layout') ?? 'masonry';
-    let filter = isotopeItem.getAttribute('data-default-filter') ?? '*';
-    let sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';
-
-    let initIsotope;
-    imagesLoaded(isotopeItem.querySelector('.isotope-container'), function() {
-      initIsotope = new Isotope(isotopeItem.querySelector('.isotope-container'), {
-        itemSelector: '.isotope-item',
-        layoutMode: layout,
-        filter: filter,
-        sortBy: sort
-      });
-    });
-
-    isotopeItem.querySelectorAll('.isotope-filters li').forEach(function(filters) {
-      filters.addEventListener('click', function() {
-        isotopeItem.querySelector('.isotope-filters .filter-active').classList.remove('filter-active');
-        this.classList.add('filter-active');
-        initIsotope.arrange({
-          filter: this.getAttribute('data-filter')
-        });
-        if (typeof aosInit === 'function') {
-          aosInit();
-        }
-      }, false);
-    });
-
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".navmenu .dropdown")) closeAllDropdowns(null);
   });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeAllDropdowns(null);
+  });
+  window.addEventListener("resize", () => closeAllDropdowns(null));
 
-  /**
-   * Correct scrolling position upon page load for URLs containing hash links.
-   */
-  window.addEventListener('load', function(e) {
-    if (window.location.hash) {
-      if (document.querySelector(window.location.hash)) {
-        setTimeout(() => {
-          let section = document.querySelector(window.location.hash);
-          let scrollMarginTop = getComputedStyle(section).scrollMarginTop;
-          window.scrollTo({
-            top: section.offsetTop - parseInt(scrollMarginTop),
-            behavior: 'smooth'
+  /* ---------- Scrollspy: aktiven Menüpunkt markieren ---------- */
+  const navLinks = Array.from(document.querySelectorAll('.navmenu a[href^="#"]'));
+  const sections = navLinks
+    .map((a) => document.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
+
+  if (sections.length && "IntersectionObserver" in window) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach((a) => {
+            a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id);
           });
-        }, 100);
-      }
-    }
-  });
-
-  /**
-   * Navmenu Scrollspy
-   */
-  let navmenulinks = document.querySelectorAll('.navmenu a');
-
-  function navmenuScrollspy() {
-    navmenulinks.forEach(navmenulink => {
-      if (!navmenulink.hash) return;
-      let section = document.querySelector(navmenulink.hash);
-      if (!section) return;
-      let position = window.scrollY + 200;
-      if (position >= section.offsetTop && position <= (section.offsetTop + section.offsetHeight)) {
-        document.querySelectorAll('.navmenu a.active').forEach(link => link.classList.remove('active'));
-        navmenulink.classList.add('active');
-      } else {
-        navmenulink.classList.remove('active');
-      }
-    })
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    sections.forEach((s) => spy.observe(s));
   }
-  window.addEventListener('load', navmenuScrollspy);
-  document.addEventListener('scroll', navmenuScrollspy);
 
+  /* ---------- Reveal-Animationen ---------- */
+  const revealEls = document.querySelectorAll(".reveal");
+  if (revealEls.length) {
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14, rootMargin: "0px 0px -40px 0px" }
+      );
+      revealEls.forEach((el) => io.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add("in-view"));
+    }
+  }
+
+  /* ---------- Jahr im Footer ---------- */
+  const year = document.getElementById("year");
+  if (year) year.textContent = String(new Date().getFullYear());
 })();
